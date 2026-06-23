@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>International Monetary System — FIRE 473 · Chapter 2</title>
+<style>
+  :root{
+    /* ---- PEAR palette ---- */
+    --pear:#74B72E;
+    --pear-bright:#9BDB45;
+    --pear-glow:#B6EE63;
+    --pear-deep:#4E7D1C;
+    --pear-ink:#2C4711;
+
+    --bg:#0B1207;
+    --bg2:#121B0C;
+    --bg3:#0A0F06;
+    --panel:rgba(255,255,255,.045);
+    --panel-strong:rgba(255,255,255,.085);
+    --panel-pear:rgba(116,183,46,.07);
+    --line:rgba(255,255,255,.14);
+    --line-soft:rgba(255,255,255,.08);
+    --line-pear:rgba(116,183,46,.42);
+
+    --text:#F3F7EC;
+    --muted:#AEBBA0;
+    --soft:#76836A;
+
+    --gold:#E3B43C;
+    --coral:#E8765A;
+    --sky:#5DB9CC;
+    --violet:#AE8FE2;
+
+    --shadow:0 26px 64px rgba(0,0,0,.45);
+    --shadow-sm:0 10px 26px rgba(0,0,0,.32);
+    --radius:10px;
+    --radius-lg:16px;
+
+    --font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --font-mono:"SFMono-Regular","JetBrains Mono","Cascadia Code","Roboto Mono",Consolas,"Liberation Mono",monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;overflow:hidden;}
+  body{
+    color:var(--text);
+    font-family:var(--font-sans);
+    background:
+      radial-gradient(circle at 15% -5%, rgba(116,183,46,.20), transparent 38%),
+      radial-gradient(circle at 92% 8%, rgba(227,180,60,.10), transparent 30%),
+      radial-gradient(circle at 50% 120%, rgba(116,183,46,.10), transparent 45%),
+      linear-gradient(160deg,#0B1207 0%, #121B0C 55%, #080C05 100%);
+  }
+  button{font:inherit;color:inherit;cursor:pointer;}
+  input,select{font:inherit;}
+
+  .deck{height:100vh;display:grid;grid-template-rows:1fr auto;}
+  .slides{position:relative;min-height:0;}
+
+  .slide{
+    position:absolute;inset:0;
+    padding:clamp(20px,3.6vw,52px) clamp(20px,4vw,62px);
+    display:grid;grid-template-rows:auto 1fr;gap:clamp(14px,2vh,24px);
+    opacity:0;pointer-events:none;
+    transform:translateY(14px) scale(.992);
+    transition:opacity .34s ease, transform .34s ease;
+  }
+  .slide.active{opacity:1;pointer-events:auto;transform:none;}
+
+  /* ---------- header ---------- */
+  .shead{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+    border-bottom:1px solid var(--line);padding-bottom:14px;
+  }
+  .shead-l{min-width:0;}
+  .kicker{
+    margin:0 0 9px;font-family:var(--font-mono);color:var(--pear);
+    font-size:clamp(11px,1.05vw,13px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;
+  }
+  .kicker .tick{display:inline-block;width:26px;height:1px;background:var(--pear);opacity:.7;}
+  h1,h2,h3,h4{margin:0;}
+  h1{font-family:var(--font-display);font-weight:600;font-size:clamp(38px,6.4vw,82px);line-height:.96;letter-spacing:-.012em;max-width:18ch;}
+  h2{font-family:var(--font-display);font-weight:600;font-size:clamp(26px,3.8vw,52px);line-height:1.02;letter-spacing:-.01em;max-width:24ch;}
+  h3{font-family:var(--font-sans);font-weight:700;font-size:clamp(16px,1.6vw,22px);letter-spacing:.005em;}
+  h4{font-family:var(--font-mono);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pear);}
+  p{margin:0;color:var(--muted);font-size:clamp(14px,1.18vw,18px);line-height:1.5;}
+  .lead{color:var(--text);font-size:clamp(16px,1.4vw,21px);line-height:1.46;}
+  strong{color:var(--text);font-weight:700;}
+  em{color:var(--pear-bright);font-style:normal;font-weight:600;}
+  .slide-no{font-family:var(--font-mono);color:var(--soft);font-weight:600;font-size:14px;white-space:nowrap;letter-spacing:.04em;}
+
+  /* ---------- body / layout ---------- */
+  .sbody{min-height:0;overflow:auto;display:grid;align-content:start;gap:clamp(12px,1.8vh,20px);padding-right:4px;}
+  .sbody.center{align-content:center;}
+  .sbody::-webkit-scrollbar{width:8px;}
+  .sbody::-webkit-scrollbar-thumb{background:rgba(116,183,46,.3);border-radius:8px;}
+  .grid{display:grid;gap:clamp(12px,1.4vw,18px);}
+  .two{grid-template-columns:1fr 1fr;}
+  .three{grid-template-columns:repeat(3,1fr);}
+  .four{grid-template-columns:repeat(4,1fr);}
+  .wide-narrow{grid-template-columns:1.25fr .75fr;}
+  .narrow-wide{grid-template-columns:.8fr 1.2fr;}
+  .stretch{align-items:stretch;}
+
+  .panel{
+    border:1px solid var(--line);background:var(--panel);
+    border-radius:var(--radius);padding:clamp(15px,1.7vw,24px);min-width:0;
+    box-shadow:var(--shadow-sm);
+  }
+  .panel.pear{background:var(--panel-pear);border-color:var(--line-pear);}
+  .panel.tint-gold{border-color:rgba(227,180,60,.4);}
+  .panel.tint-coral{border-color:rgba(232,118,90,.4);}
+  .panel.tint-sky{border-color:rgba(93,185,204,.4);}
+  .panel h3{margin-bottom:9px;}
+  .panel h4{margin-bottom:11px;}
+  .panel p + p{margin-top:9px;}
+  .panel .eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);margin-bottom:8px;}
+
+  /* list */
+  ul.lst{margin:0;padding:0;list-style:none;display:grid;gap:10px;}
+  ul.lst li{position:relative;padding-left:24px;color:var(--muted);font-size:clamp(14px,1.12vw,17px);line-height:1.45;}
+  ul.lst li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:2px;background:var(--pear);transform:rotate(45deg);}
+  ul.lst li strong{color:var(--text);}
+  ul.lst.gold li::before{background:var(--gold);}
+  ul.lst.coral li::before{background:var(--coral);}
+  ul.lst.sky li::before{background:var(--sky);}
+
+  /* stat */
+  .stat{display:flex;flex-direction:column;gap:4px;}
+  .stat .big{font-family:var(--font-mono);font-weight:600;font-size:clamp(28px,3.6vw,52px);line-height:1;color:var(--pear-bright);letter-spacing:-.01em;}
+  .stat .big.gold{color:var(--gold);}
+  .stat .big.coral{color:var(--coral);}
+  .stat .big.sky{color:var(--sky);}
+  .stat .lbl{font-size:clamp(12px,1vw,14.5px);color:var(--muted);line-height:1.35;}
+  .statrow{display:grid;gap:clamp(12px,1.4vw,18px);}
+
+  /* quote */
+  .quote{border-left:3px solid var(--pear);padding:6px 0 6px 20px;}
+  .quote p{font-family:var(--font-display);font-style:italic;color:var(--text);font-size:clamp(17px,1.7vw,25px);line-height:1.4;}
+  .quote .cite{margin-top:10px;font-family:var(--font-mono);font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--soft);text-transform:none;}
+
+  /* pills / tags */
+  .pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;padding:5px 11px;border-radius:999px;border:1px solid var(--line-pear);color:var(--pear-bright);background:rgba(116,183,46,.08);}
+  .pillrow{display:flex;flex-wrap:wrap;gap:8px;}
+
+  /* mini data table */
+  table.dt{width:100%;border-collapse:collapse;font-size:clamp(13px,1.05vw,16px);}
+  table.dt th,table.dt td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line-soft);}
+  table.dt th{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:600;}
+  table.dt td{color:var(--muted);}
+  table.dt td:first-child{color:var(--text);font-weight:600;}
+  table.dt td.num,table.dt th.num{text-align:right;font-family:var(--font-mono);color:var(--pear-bright);}
+  table.dt tr:last-child td{border-bottom:none;}
+
+  /* ---------- section divider ---------- */
+  .divider{grid-template-rows:1fr;align-content:center;justify-items:start;}
+  .divider .sbody{align-content:center;}
+  .sec-num{font-family:var(--font-mono);font-size:clamp(70px,16vw,200px);font-weight:600;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--line-pear);letter-spacing:-.02em;}
+  .divider h1{margin-top:6px;}
+  .divider .desc{margin-top:18px;max-width:54ch;}
+  .obj-grid{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;}
+
+  /* ---------- TOOL chrome (shared by interactive widgets) ---------- */
+  .toolwrap{display:grid;grid-template-rows:auto 1fr;gap:14px;min-height:0;}
+  .tool{
+    border:1px solid var(--line-pear);border-radius:var(--radius-lg);
+    background:linear-gradient(180deg, rgba(116,183,46,.05), rgba(255,255,255,.02));
+    box-shadow:var(--shadow);padding:clamp(14px,1.8vw,22px);min-width:0;display:flex;flex-direction:column;gap:14px;
+  }
+  .tool-tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--bg);background:var(--pear);padding:4px 11px;border-radius:6px;font-weight:700;}
+  .tool-tag.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bg);animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+  .tool-help{color:var(--muted);font-size:clamp(13px,1.05vw,15.5px);line-height:1.45;}
+  .tool-help b{color:var(--pear-bright);}
+
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;}
+  .ctl{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .ctl label{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);}
+  .ctl .hintnum{font-family:var(--font-mono);color:var(--pear-bright);font-size:13px;}
+  input[type=number],input[type=text],select{
+    background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:8px;color:var(--text);
+    padding:10px 12px;font-family:var(--font-mono);font-size:15px;outline:none;min-width:0;width:100%;
+  }
+  input[type=number]:focus,input[type=text]:focus,select:focus{border-color:var(--pear);box-shadow:0 0 0 3px rgba(116,183,46,.18);}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:rgba(255,255,255,.14);outline:none;width:100%;}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--pear);border:3px solid #0B1207;box-shadow:0 0 0 1px var(--pear);cursor:pointer;}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--pear);border:3px solid #0B1207;cursor:pointer;}
+  input[type=range]:focus::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(116,183,46,.3);}
+
+  .btn{
+    border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);
+    border-radius:8px;padding:10px 16px;font-size:14px;font-weight:600;transition:all .16s ease;white-space:nowrap;
+  }
+  .btn:hover{border-color:var(--pear);background:rgba(116,183,46,.12);}
+  .btn.primary{background:var(--pear);border-color:var(--pear);color:#0B1207;font-weight:700;}
+  .btn.primary:hover{background:var(--pear-bright);box-shadow:0 6px 18px rgba(116,183,46,.35);}
+  .btn.ghost{background:transparent;}
+  .btn.sm{padding:7px 12px;font-size:13px;}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .btn.active{background:var(--pear);border-color:var(--pear);color:#0B1207;font-weight:700;}
+
+  .readout{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
+  .readout .ro-num{font-family:var(--font-mono);font-size:clamp(22px,2.6vw,34px);color:var(--pear-bright);font-weight:600;line-height:1.05;}
+  .readout .ro-lbl{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.4;}
+
+  .verdict{border-radius:8px;padding:9px 13px;font-size:13.5px;display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
+  .verdict .dot{width:11px;height:11px;border-radius:50%;flex:none;}
+  .verdict.pass{border-color:var(--line-pear);background:rgba(116,183,46,.1);}
+  .verdict.pass .dot{background:var(--pear);}
+  .verdict.pass b{color:var(--pear-bright);}
+  .verdict.fail{border-color:rgba(232,118,90,.45);background:rgba(232,118,90,.1);}
+  .verdict.fail .dot{background:var(--coral);}
+  .verdict.fail b{color:var(--coral);}
+
+  .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:13px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);transition:all .14s ease;}
+  .chip.on{border-color:var(--pear);background:rgba(116,183,46,.14);color:var(--pear-bright);}
+  .chipset{display:flex;flex-wrap:wrap;gap:8px;}
+
+  svg.viz{width:100%;height:auto;display:block;overflow:visible;}
+  .viz text{font-family:var(--font-mono);}
+
+  .note{font-family:var(--font-mono);font-size:11.5px;color:var(--soft);letter-spacing:.03em;}
+
+  /* comparison grid (digital money) */
+  .cmp{display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .cmp .cell{background:#0d1408;padding:11px 12px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px;min-height:44px;}
+  .cmp .cell.head{background:rgba(116,183,46,.12);color:var(--text);font-weight:700;font-family:var(--font-sans);font-size:13.5px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;}
+  .cmp .cell.row-h{background:rgba(255,255,255,.03);color:var(--text);font-weight:600;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;}
+  .cmp .yes{color:var(--pear-bright);font-weight:700;}
+  .cmp .no{color:var(--coral);font-weight:700;}
+  .cmp .mid{color:var(--gold);font-weight:700;}
+  .cmp .cell.best{box-shadow:inset 0 0 0 2px var(--pear);}
+
+  /* glossary */
+  .gloss-list{display:grid;gap:9px;max-height:100%;overflow:auto;padding-right:6px;}
+  .gloss-list::-webkit-scrollbar{width:8px;}
+  .gloss-list::-webkit-scrollbar-thumb{background:rgba(116,183,46,.3);border-radius:8px;}
+  .gterm{border:1px solid var(--line);border-radius:10px;padding:12px 15px;background:rgba(255,255,255,.025);}
+  .gterm .t{font-weight:700;color:var(--text);font-size:15.5px;margin-bottom:4px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+  .gterm .sec{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--bg);background:var(--pear);padding:2px 7px;border-radius:5px;font-weight:700;}
+  .gterm .d{color:var(--muted);font-size:13.5px;line-height:1.45;}
+  .gcount{font-family:var(--font-mono);font-size:12px;color:var(--soft);}
+
+  /* timeline tool */
+  .tl-track{position:relative;height:6px;border-radius:999px;background:rgba(255,255,255,.12);margin:30px 6px 8px;}
+  .tl-fill{position:absolute;left:0;top:0;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pear-deep),var(--pear-bright));transition:width .3s ease;}
+  .tl-stops{position:absolute;inset:0;}
+  .tl-stop{position:absolute;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#0d1408;border:2px solid var(--soft);cursor:pointer;transition:all .18s ease;}
+  .tl-stop.done{border-color:var(--pear);background:var(--pear);}
+  .tl-stop.cur{border-color:var(--pear-glow);background:var(--pear-glow);box-shadow:0 0 0 6px rgba(116,183,46,.22);width:18px;height:18px;}
+  .tl-stop .yr{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:11px;color:var(--muted);white-space:nowrap;}
+  .tl-stop.cur .yr{color:var(--pear-bright);font-weight:700;}
+
+  /* trinity */
+  .tri-side{display:flex;flex-direction:column;gap:10px;}
+  .tri-opt{border:1px solid var(--line);border-radius:10px;padding:13px 15px;cursor:pointer;transition:all .16s ease;background:rgba(255,255,255,.03);}
+  .tri-opt:hover{border-color:var(--pear);}
+  .tri-opt.sel{border-color:var(--pear);background:rgba(116,183,46,.13);}
+  .tri-opt.gave{opacity:.5;border-style:dashed;border-color:var(--coral);background:rgba(232,118,90,.06);}
+  .tri-opt .h{font-weight:700;color:var(--text);font-size:15px;display:flex;align-items:center;gap:8px;}
+  .tri-opt .s{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.4;}
+  .tri-opt .badge{margin-left:auto;font-family:var(--font-mono);font-size:10px;padding:2px 7px;border-radius:5px;letter-spacing:.05em;}
+  .tri-opt.sel .badge{background:var(--pear);color:#0B1207;}
+  .tri-opt.gave .badge{background:var(--coral);color:#0B1207;}
+
+  /* ---------- footer / nav ---------- */
+  .nav{position:relative;background:rgba(8,12,5,.86);border-top:1px solid var(--line);backdrop-filter:blur(8px);}
+  .progress{position:absolute;top:-1px;left:0;width:100%;height:2px;background:rgba(255,255,255,.07);}
+  .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pear-deep),var(--pear-bright),var(--gold));transition:width .34s ease;}
+  .navrow{display:flex;align-items:center;gap:14px;padding:11px clamp(16px,3vw,40px);}
+  .brand{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--soft);white-space:nowrap;}
+  .brand b{color:var(--pear);font-weight:700;}
+  .seclist{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:1;min-width:0;}
+  .seclist button{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.03em;padding:5px 10px;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--soft);transition:all .14s ease;white-space:nowrap;}
+  .seclist button:hover{color:var(--text);border-color:var(--line);}
+  .seclist button.active{color:var(--pear-bright);border-color:var(--line-pear);background:rgba(116,183,46,.1);}
+  .navctl{display:flex;align-items:center;gap:8px;white-space:nowrap;}
+  .navctl .count{font-family:var(--font-mono);font-size:13px;color:var(--muted);min-width:62px;text-align:center;}
+  .iconbtn{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;place-items:center;font-size:17px;transition:all .14s ease;}
+  .iconbtn:hover{border-color:var(--pear);background:rgba(116,183,46,.12);color:var(--pear-bright);}
+
+  .hint-tip{position:absolute;bottom:64px;right:clamp(16px,3vw,40px);font-family:var(--font-mono);font-size:11px;color:var(--soft);background:rgba(8,12,5,.8);border:1px solid var(--line);padding:6px 11px;border-radius:7px;opacity:.85;}
+
+  /* responsive */
+  @media (max-width:920px){
+    .two,.three,.four,.wide-narrow,.narrow-wide{grid-template-columns:1fr;}
+    .obj-grid{grid-template-columns:1fr;}
+    .seclist{display:none;}
+    h1{font-size:clamp(34px,9vw,56px);}
+  }
+  @media (max-width:560px){
+    .controls{flex-direction:column;align-items:stretch;}
+    .statrow{grid-template-columns:1fr 1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="slides" id="slides">
+<!-- ============ 1 · TITLE ============ -->
+<section class="slide active" data-section="start" data-seclabel="Start">
+  <div class="shead">
+    <div class="shead-l">
+      <p class="kicker"><span class="tick"></span>FIRE 473 · International Finance · Chapter 2</p>
+    </div>
+    <div class="slide-no">01</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid" style="gap:clamp(18px,2.4vh,30px)">
+      <div>
+        <p class="kicker" style="color:var(--gold)">Multinational Business Finance · 16th ed. · Eiteman · Stonehill · Moffett</p>
+        <h1>The International<br>Monetary System</h1>
+      </div>
+      <p class="lead" style="max-width:60ch">How the world moved from gold coins to floating currencies, currency boards, the euro, and the dawn of the digital yuan — and why every nation still has to choose its own monetary medicine.</p>
+      <div class="statrow three" style="max-width:760px;margin-top:6px">
+        <div class="stat"><span class="big">10</span><span class="lbl">interactive tools you can run live in these slides</span></div>
+        <div class="stat"><span class="big gold">150</span><span class="lbl">years of monetary history, 1870s to today</span></div>
+        <div class="stat"><span class="big sky">2</span><span class="lbl">currencies that dominate the system: the dollar &amp; the euro</span></div>
+      </div>
+      <svg class="viz" id="heroCurve" viewBox="0 0 1000 120" style="margin-top:4px;max-height:120px" aria-hidden="true">
+        <path id="heroPath" fill="none" stroke="var(--pear)" stroke-width="2.5" stroke-linecap="round"
+          d="M0,80 C90,40 150,95 240,70 C330,46 380,20 470,55 C560,90 620,30 720,48 C820,66 880,12 1000,40"/>
+        <text x="2" y="112" fill="var(--soft)" font-size="12">U.S. dollar effective exchange-rate index, 1964 → today (illustrative)</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · ROADMAP ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>How to use this deck</p><h2>Six learning objectives, one moving system</h2></div>
+    <div class="slide-no">02</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid three stretch">
+      <div class="panel pear"><h4>2.1 · History</h4><p>Trace the system from the classical gold standard to today's eclectic mix of fixed, floating, and crawling regimes.</p></div>
+      <div class="panel"><h4>2.2 · Fixed vs Flexible</h4><p>Weigh the trade-offs a nation makes when it chooses a fixed or a floating exchange rate.</p></div>
+      <div class="panel"><h4>2.3 · Impossible Trinity</h4><p>The theoretical core: a country can have only two of stability, integration, and independence.</p></div>
+      <div class="panel"><h4>2.4 · The Euro</h4><p>The dramatic choices the single currency forced on the European Union's member states.</p></div>
+      <div class="panel"><h4>2.5 · Chinese RMB</h4><p>The careful, gradual internationalization of the renminbi and the Triffin Dilemma it faces.</p></div>
+      <div class="panel"><h4>2.6 · Emerging &amp; Digital</h4><p>Currency boards, dollarization, reserve currencies, and the mini-case of China's digital yuan.</p></div>
+    </div>
+    <div class="panel" style="margin-top:4px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <span class="pill">▶ Live tool</span>
+      <p style="margin:0">Slides marked <b style="color:var(--pear-bright)">LIVE TOOL</b> contain a small program you can run right here — move a slider, click a button, see the idea come alive. No coding, no setup. Use <b style="color:var(--text)">← →</b> arrows or the buttons below to move.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · DIVIDER 2.1 ============ -->
+<section class="slide divider" data-section="2.1" data-seclabel="2.1 History">
+  <div class="sbody">
+    <div class="sec-num">2.1</div>
+    <h1>A history of money between nations</h1>
+    <p class="desc lead">No world central bank issues a currency for cross-border trade. Instead a loose "system" of national monies — defined over the centuries in gold, silver, and decree — works more or less well as a shared medium of exchange.</p>
+    <div class="obj-grid">
+      <div class="panel"><h4>The arc</h4><p>Gold standard → interwar chaos → Bretton Woods → fixed rates → floating → the emerging era.</p></div>
+      <div class="panel"><h4>The lens</h4><p>Each era is shaped by whether trade dominated capital flows — or capital flows dominated trade.</p></div>
+      <div class="panel"><h4>The tool</h4><p>A Time Machine lets you walk every era and see what changed for trade and for economies.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · SYSTEM OF INTERNATIONAL MONEY ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · The system</p><h2>Money between nations is a loose agreement</h2></div>
+    <div class="slide-no">04</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:14px">
+        <div class="quote"><p>"A system of national monies works more or less well in providing a medium of exchange and unit of account for current international transactions, as well as a store of value and standard of deferred payment for longer-term borrowing and lending."</p><p class="cite">— Ronald I. McKinnon, <em>The Rules of the Game</em>, 1993</p></div>
+        <p class="lead">Over the centuries currencies have been defined in terms of gold, silver, and other items of value — each inside a different web of agreements between nations to recognize those definitions. Today's result is an eclectic mix of fixed rates, floating rates, crawling pegs, and more.</p>
+      </div>
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel pear"><h4>Why it matters</h4><p>The regime a country picks shapes inflation, trade risk, and how freely a multinational can move its money. Every global business lives inside these rules.</p></div>
+        <div class="panel"><h4>Three jobs of money</h4><ul class="lst" style="gap:6px"><li>A <strong>unit of account</strong></li><li>A <strong>medium of exchange</strong></li><li>A <strong>store of value</strong></li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · TOOL: TIME MACHINE ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · Exhibit 2.1 · Live tool</p><h2>The monetary system time machine</h2></div>
+    <div class="slide-no">05</div>
+  </div>
+  <div class="sbody">
+    <div class="tool">
+      <span class="tool-tag live">Live tool</span>
+      <p class="tool-help">Drag the slider or press <b>Play</b> to walk through 150 years of monetary history. Each era shows what dominated — trade or capital — and what happened to the world economy. <b>No coding needed.</b></p>
+      <div class="tl-track"><div class="tl-fill" id="tlFill"></div><div class="tl-stops" id="tlStops"></div></div>
+      <div class="controls" style="margin-top:8px">
+        <input type="range" id="tlRange" min="0" max="5" value="0" step="1" style="flex:1;min-width:200px">
+        <button class="btn" id="tlPrev">◀ Prev era</button>
+        <button class="btn primary" id="tlPlay">▶ Play</button>
+        <button class="btn" id="tlNext">Next era ▶</button>
+      </div>
+      <div class="grid three stretch" style="margin-top:6px">
+        <div class="readout" style="grid-column:span 1"><div class="ro-num" id="tlEra">Classical Gold Standard</div><div class="ro-lbl" id="tlYears">1870s – 1914</div></div>
+        <div class="panel" style="margin:0"><h4 id="tlTradeH">Impact on trade</h4><p id="tlTrade" style="font-size:14px">Trade dominated capital flows.</p></div>
+        <div class="panel" style="margin:0"><h4 id="tlEconH">Impact on economies</h4><p id="tlEcon" style="font-size:14px">Increased world trade with limited capital flows.</p></div>
+      </div>
+      <div class="panel pear" style="margin-top:2px"><p id="tlStory" style="color:var(--text)">Each country set a par value for its currency in gold and tried to follow the "rules of the game." Convertibility into gold kept exchange rates fixed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · CLASSICAL GOLD STANDARD ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · 1879 – 1913</p><h2>The classical gold standard</h2></div>
+    <div class="slide-no">06</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid two stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">Gold has been a store of value since the pharaohs. As trade exploded in the late 1800s, nations needed a formal way to settle balances. One after another set a par value for its currency in gold — and the classical gold standard was born.</p>
+        <div class="panel"><h4>Who joined, and when</h4><ul class="lst"><li><strong>Britain — 1844:</strong> the Bank Charter Act made Bank of England notes fully convertible to gold.</li><li><strong>France — 1873,</strong> then Germany, moved to gold alone.</li><li><strong>United States — 1879:</strong> a latecomer, after dropping its bi-metallic (gold + silver) standard.</li></ul></div>
+      </div>
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel pear"><h4>Greenbacks: money by decree</h4><p>To finance the Civil War (1861–65), the U.S. suspended convertibility and printed paper notes — green on the back. With no intrinsic or gold value, they were <em>fiat money</em>: money by decree.</p></div>
+        <div class="panel tint-gold"><h4>The parity, set by gold</h4><p>Because each currency was convertible to a fixed weight of gold, the exchange rate between any two — the <em>parity</em> — was locked in. Try the math on the next slide.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 · TOOL: GOLD PARITY CALCULATOR ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · Live tool</p><h2>Gold-standard parity calculator</h2></div>
+    <div class="slide-no">07</div>
+  </div>
+  <div class="sbody">
+    <div class="tool">
+      <span class="tool-tag live">Live tool</span>
+      <p class="tool-help">Two countries both define their money in gold. Type the price of <b>one ounce of gold</b> in each currency and the calculator finds the exchange rate that must hold between them. The pre-war dollar &amp; pound are loaded as an example — press a preset to try others.</p>
+      <div class="controls">
+        <div class="ctl" style="flex:1;min-width:160px"><label>Gold price in Currency A</label><input type="number" id="gpA" value="20.67" step="0.01"></div>
+        <div class="ctl" style="width:90px"><label>Symbol A</label><input type="text" id="gpAS" value="$"></div>
+        <div class="ctl" style="flex:1;min-width:160px"><label>Gold price in Currency B</label><input type="number" id="gpB" value="4.2474" step="0.0001"></div>
+        <div class="ctl" style="width:90px"><label>Symbol B</label><input type="text" id="gpBS" value="£"></div>
+      </div>
+      <div class="chipset">
+        <button class="btn sm" data-gp="20.67|$|4.2474|£">Pre-WWI USD / GBP</button>
+        <button class="btn sm" data-gp="35|$|4.2474|£">1934 USD / GBP</button>
+        <button class="btn sm" data-gp="380|FRF|4.50|£">1923 Franc / Pound</button>
+      </div>
+      <div class="grid three stretch" style="margin-top:4px">
+        <div class="readout"><div class="ro-num" id="gpRate">$4.8665 / £1.00</div><div class="ro-lbl">Implied exchange rate (A per 1 unit of B)</div></div>
+        <div class="readout"><div class="ro-num" id="gpRate2">£0.2055 / $1.00</div><div class="ro-lbl">The reverse rate (B per 1 unit of A)</div></div>
+        <div class="panel pear" style="margin:0"><h4>What this shows</h4><p id="gpExplain" style="font-size:14px">Both currencies are tied to the same ounce of gold, so their rate is fixed. As long as both stay convertible, the parity cannot drift.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · RULES OF THE GAME ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · Discipline</p><h2>The rules of the game — and a money-supply leash</h2></div>
+    <div class="slide-no">08</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid narrow-wide stretch">
+      <div class="statrow" style="align-content:center">
+        <div class="readout"><div class="ro-num">$20.67</div><div class="ro-lbl">U.S. dollars per troy ounce of gold, pre-WWI</div></div>
+        <div class="readout"><div class="ro-num">£4.2474</div><div class="ro-lbl">British pounds per troy ounce of gold</div></div>
+      </div>
+      <div class="grid" style="gap:12px;align-content:center">
+        <div class="panel pear"><h4>Rule 1 · Buy &amp; sell on demand</h4><p>Every government promised to buy or sell gold at its fixed parity. That single promise kept each currency's value — and every exchange rate — fixed. Maintaining gold reserves was therefore critical to keep citizens' faith.</p></div>
+        <div class="panel tint-gold"><h4>Rule 2 · A leash on the printing press</h4><p>Money supply could grow only as fast as authorities acquired new gold. This built-in discipline was meant to stop governments from printing money and stoking inflation. The system worked until World War I cut trade and the free movement of gold.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · INTERWAR ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · 1914 – 1944</p><h2>The interwar years &amp; World War II</h2></div>
+    <div class="slide-no">09</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid two stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">With the gold standard suspended, currencies floated over wide ranges. In theory supply and demand would find equilibrium. In practice, speculators sold weak currencies <em>short</em> — pushing them further down than the fundamentals warranted.</p>
+        <div class="panel tint-coral"><h4>Selling short, explained</h4><p>A speculator sells a currency they don't yet own for future delivery, betting it will be cheaper to buy back later. Wave after wave of short-selling drove weak currencies down and dragged world trade below world output by the 1930s.</p></div>
+      </div>
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel"><h4>The "Gold Bloc" — gold's last stand</h4><p>Seven European countries led by France — with Switzerland, Belgium, Luxembourg, the Netherlands, Poland, and Italy — clung to gold. As the U.S. and U.K. devalued to cheapen exports, the bloc's goods grew too expensive. Belgium and Luxembourg gave way in 1935; France held until <strong>1936</strong>.</p></div>
+        <div class="panel pear"><h4>Two waypoints</h4><ul class="lst" style="gap:6px"><li><strong>1931:</strong> Britain, Japan, Norway &amp; Sweden leave gold.</li><li><strong>1934:</strong> the U.S. adopts a modified standard at <em>$35 / ounce</em> — trading gold only with foreign central banks, not citizens.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · BRETTON WOODS ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · 1944 · New Hampshire</p><h2>Bretton Woods &amp; the IMF</h2></div>
+    <div class="slide-no">10</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">As WWII closed, 45 allied nations met at Bretton Woods to design the postwar order. Keynes (UK) wanted flexibility; White and Morgenthau (US) wanted fixed rates — but not a return to gold itself. The compromise built two lasting institutions.</p>
+        <div class="grid two stretch">
+          <div class="panel pear"><h4>The IMF</h4><p>Created to help countries defend their currencies against shocks and balance-of-payments trouble. Still the system's central institution today.</p></div>
+          <div class="panel"><h4>The World Bank</h4><p>The IBRD, formed to fund postwar reconstruction and, ever since, general economic development.</p></div>
+        </div>
+      </div>
+      <div class="panel tint-gold" style="align-self:start"><h4>The gold-exchange standard</h4><ul class="lst gold"><li>All currencies fixed their value in gold — but only the <strong>dollar</strong> stayed convertible, at <em>$35/oz</em>.</li><li>Others pegged to the dollar, holding within <strong>±1%</strong> (later ±2.25%).</li><li>Devaluation up to <strong>10%</strong> was allowed; larger moves needed IMF approval.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 · SDR ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · The reserve asset</p><h2>The Special Drawing Right (SDR)</h2></div>
+    <div class="slide-no">11</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">The IMF created the SDR as an international reserve asset to supplement existing reserves. It is a unit of account and a peg base — a weighted basket of the world's leading currencies, mathematically less volatile than any single one.</p>
+        <div class="panel"><h4>The five-currency basket (2015 weights)</h4>
+          <table class="dt"><thead><tr><th>Currency</th><th class="num">2015</th><th class="num">2010</th></tr></thead>
+          <tbody>
+            <tr><td>U.S. dollar</td><td class="num">41.73%</td><td class="num">41.9%</td></tr>
+            <tr><td>Euro</td><td class="num">30.93%</td><td class="num">37.4%</td></tr>
+            <tr><td>Chinese renminbi</td><td class="num">10.92%</td><td class="num">—</td></tr>
+            <tr><td>Japanese yen</td><td class="num">8.33%</td><td class="num">9.4%</td></tr>
+            <tr><td>Pound sterling</td><td class="num">8.09%</td><td class="num">11.3%</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel pear"><h4>Renminbi joins · Oct 1, 2016</h4><p>The Chinese yuan became the basket's fifth component — a milestone in the currency's rise.</p></div>
+        <div class="panel"><h4>Barely used outside reserves</h4><p>Harvard's Jeffrey Frankel called it <em>"the Esperanto of international currencies."</em> Still, the Suez Canal and Universal Postal Union price transit and postal fees in SDRs.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 · TOOL: SDR BASKET ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · Live tool</p><h2>SDR basket builder</h2></div>
+    <div class="slide-no">12</div>
+  </div>
+  <div class="sbody">
+    <div class="tool">
+      <span class="tool-tag live">Live tool</span>
+      <p class="tool-help">Enter an amount of SDRs and assume each currency moves a little. Watch how the basket's value barely budges even when one currency swings hard — that's why a blend is <b>steadier than any single currency</b>. Move the sliders to shock each currency.</p>
+      <div class="grid narrow-wide stretch">
+        <div class="grid" style="gap:10px;align-content:start">
+          <div class="ctl"><label>Amount of SDRs to value</label><input type="number" id="sdrAmt" value="100" step="10"></div>
+          <div class="ctl"><label>Shock the U.S. dollar <span class="hintnum" id="sdrUSDv">0%</span></label><input type="range" id="sdrUSD" min="-30" max="30" value="0"></div>
+          <div class="ctl"><label>Shock the euro <span class="hintnum" id="sdrEURv">0%</span></label><input type="range" id="sdrEUR" min="-30" max="30" value="0"></div>
+          <div class="ctl"><label>Shock the renminbi <span class="hintnum" id="sdrRMBv">0%</span></label><input type="range" id="sdrRMB" min="-30" max="30" value="0"></div>
+          <button class="btn" id="sdrReset" style="align-self:flex-start">Reset shocks</button>
+        </div>
+        <div class="grid" style="gap:12px;align-content:start">
+          <svg class="viz" id="sdrChart" viewBox="0 0 420 220" style="max-height:240px"></svg>
+          <div class="grid two stretch">
+            <div class="readout"><div class="ro-num" id="sdrBasket">100.0</div><div class="ro-lbl">Basket value after the shocks (index)</div></div>
+            <div class="readout"><div class="ro-num gold" id="sdrSingle">100.0</div><div class="ro-lbl">If you had held only the shocked dollar</div></div>
+          </div>
+          <p class="note" id="sdrNote">Tip: push the dollar to +30% and notice the basket rises far less than a pure-dollar holding would.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 13 · FIXED RATES 1945-1973 ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · 1945 – 1973</p><h2>Fixed rates — and the dollar's breaking point</h2></div>
+    <div class="slide-no">13</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid two stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">The Bretton Woods arrangement worked well through postwar reconstruction. But diverging national policies, different inflation rates, and external shocks slowly cracked it. The dollar was the anchor of the whole web — and the U.S. ran persistent balance-of-payments deficits.</p>
+        <div class="panel tint-coral"><h4>1971 · Confidence collapses</h4><p>A flood of dollars held abroad outran U.S. gold. In under seven months the U.S. lost nearly <em>one-third</em> of its official gold reserves as faith in the dollar plummeted.</p></div>
+      </div>
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel pear"><h4>August 1971</h4><p>President Nixon ends the dollar's convertibility into gold. Major currencies begin to float against the dollar — and so, indirectly, against gold.</p></div>
+        <div class="panel"><h4>February 1973</h4><p>A second 10% devaluation takes gold to <em>$42.22/oz</em>. By March the major FX markets close for weeks. When they reopen, most currencies float on market forces.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14 · FLOATING + EMERGING ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · 1973 – present</p><h2>Floating rates &amp; the emerging era</h2></div>
+    <div class="slide-no">14</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">Since 1973 exchange rates have been more volatile and less predictable than in the fixed era. The dollar index swings through a string of famous shocks — and after the Asian Crisis of 1997, emerging-market currencies grew in both breadth and depth.</p>
+        <div class="panel"><h4>Shocks that moved the dollar</h4><div class="pillrow">
+          <span class="pill">Jamaica Accord · 1976</span>
+          <span class="pill">EMS created · 1979</span>
+          <span class="pill">Dollar peaks · Feb 1985</span>
+          <span class="pill">Louvre Accords · 1987</span>
+          <span class="pill">EMS crisis · 1992</span>
+          <span class="pill">Asian crisis · 1997</span>
+          <span class="pill">Euro launches · 1999</span>
+          <span class="pill">Euro peaks $1.60 · 2008</span>
+          <span class="pill">Brexit vote · 2016</span>
+        </div></div>
+      </div>
+      <div class="panel pear" style="align-self:start"><h4>The emerging era · 1997 →</h4><p>For more than two decades the global system has been quietly embracing major emerging-market currencies — beginning with the Chinese renminbi. Whether it ever rivals the dollar is the open question of Section 2.5.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15 · IMF CLASSIFICATION ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · The IMF as town crier</p><h2>De jure vs de facto: classifying regimes</h2></div>
+    <div class="slide-no">15</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid two stretch">
+      <div class="panel"><h4>What countries say · <em>de jure</em></h4><p>For decades the IMF was the clearinghouse for exchange-rate policy. Member states reported what they intended to do, and the IMF classified them on that basis.</p></div>
+      <div class="panel pear"><h4>What countries do · <em>de facto</em></h4><p>The 1997–98 Asian Crisis exposed the gap: many countries acted very differently from what they had promised. Since 2009 the IMF classifies on <em>observed behavior</em>, not official statements.</p></div>
+      <div class="panel tint-gold" style="grid-column:1/-1"><h4>Latin, decoded</h4><p><strong>De jure</strong> = "by law" — the policy a government declares. <strong>De facto</strong> = "in fact" — what actually happens in the market. The IMF now watches the second, because words and actions diverge.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 16 · FOUR CATEGORIES ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · Exhibit 2.3 / 2.4</p><h2>Four families of currency regime</h2></div>
+    <div class="slide-no">16</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid four stretch">
+      <div class="panel pear"><h4>1 · Hard pegs</h4><p>Sovereignty over money is given up entirely — adopting another nation's currency (dollarization) or a currency board.</p><div class="pillrow" style="margin-top:8px"><span class="pill">Ecuador</span><span class="pill">Hong Kong</span></div></div>
+      <div class="panel tint-sky"><h4>2 · Soft pegs</h4><p>Colloquially "fixed rates." Five sub-types differ by what the currency is pinned to and how much it may drift.</p><div class="pillrow" style="margin-top:8px"><span class="pill">Crawling peg</span></div></div>
+      <div class="panel tint-gold"><h4>3 · Floating</h4><p>Mostly market-driven — either a managed float with occasional intervention, or free floating with almost none.</p><div class="pillrow" style="margin-top:8px"><span class="pill">U.S.</span><span class="pill">Japan</span></div></div>
+      <div class="panel tint-coral"><h4>4 · Residual</h4><p>Everything that fits nowhere else — systems with frequent, abrupt shifts in policy.</p><div class="pillrow" style="margin-top:8px"><span class="pill">Other managed</span></div></div>
+    </div>
+    <p class="note">The distinctions look clean on paper but blur in practice — in 2014 the Bank of Russia announced it would stop intervening and let the ruble float freely. Test yourself on the next slide.</p>
+  </div>
+</section>
+
+<!-- ============ 17 · TOOL: REGIME SORTER ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · Live tool</p><h2>Currency regime sorter</h2></div>
+    <div class="slide-no">17</div>
+  </div>
+  <div class="sbody">
+    <div class="tool">
+      <span class="tool-tag live">Live tool</span>
+      <p class="tool-help">Read each real-world case, then click the family you think it belongs to. The tool tells you if you're right and explains why. <b>Just click — no setup.</b></p>
+      <div class="readout" style="min-height:84px"><div class="ro-num" id="rsCountry" style="font-size:clamp(18px,2vw,26px)">Ecuador adopts the U.S. dollar as its official currency.</div><div class="ro-lbl" id="rsScore">Case 1 of 8 · Score 0 / 0</div></div>
+      <div class="controls" id="rsBtns" style="gap:10px">
+        <button class="btn" data-rs="hard">Hard peg</button>
+        <button class="btn" data-rs="soft">Soft peg</button>
+        <button class="btn" data-rs="float">Floating</button>
+        <button class="btn" data-rs="residual">Residual</button>
+      </div>
+      <div class="verdict" id="rsFeedback" style="display:none"><span class="dot"></span><span id="rsFeedTxt"></span></div>
+      <div class="controls"><button class="btn primary" id="rsNext" style="display:none">Next case ▶</button><button class="btn ghost" id="rsRestart" style="display:none">Start over</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 18 · GLOBAL ECLECTIC ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.1 · The verdict</p><h2>A global eclectic</h2></div>
+    <div class="slide-no">18</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">There is no single global authority over currencies — just an eclectic mix dominated by two giants, the dollar and the euro, and behind them a multitude of systems, zones, and arrangements.</p>
+        <div class="statrow three">
+          <div class="stat"><span class="big">20.3%</span><span class="lbl">of IMF members anchor to the U.S. dollar</span></div>
+          <div class="stat"><span class="big sky">13%</span><span class="lbl">anchor to the euro</span></div>
+          <div class="stat"><span class="big gold">20%</span><span class="lbl">target an inflation rate instead</span></div>
+        </div>
+      </div>
+      <div class="panel pear" style="align-self:start"><h4>Shared-currency zones</h4><ul class="lst" style="gap:7px"><li>The <strong>euro</strong> — rigidly fixed inside, freely floating outside.</li><li>The <strong>CFA franc</strong> zone — Mali, Niger, Senegal, Cameroon, Chad &amp; more, tied to the euro.</li><li>The <strong>Eastern Caribbean</strong> Currency Union — one shared dollar.</li></ul><p style="margin-top:10px">Soft pegs have climbed toward <em>46%</em> of members; "floating" describes only about a third of the world's nations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 19 · DIVIDER 2.2 ============ -->
+<section class="slide divider" data-section="2.2" data-seclabel="2.2 Fixed vs Flexible">
+  <div class="sbody">
+    <div class="sec-num">2.2</div>
+    <h1>Fixed versus flexible exchange rates</h1>
+    <p class="desc lead">A nation's regime reflects its priorities across inflation, unemployment, interest rates, trade balances, and growth — and those priorities change over time. Every choice trades one good thing for another.</p>
+    <div class="obj-grid">
+      <div class="panel"><h4>The upside of fixed</h4><p>Price stability for trade, and a built-in brake on inflation.</p></div>
+      <div class="panel"><h4>The cost of fixed</h4><p>Restrictive policy, big reserves, and rates that can drift from the fundamentals.</p></div>
+      <div class="panel"><h4>The vocabulary</h4><p>Devaluation and revaluation vs depreciation and appreciation — words that matter.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 20 · FIXED ADVANTAGES ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.2 · The case for fixed</p><h2>Why a country pins its currency down</h2></div>
+    <div class="slide-no">20</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid two stretch">
+      <div class="panel pear"><h4>Stability for trade</h4><p>Fixed rates give exporters and importers predictable prices. Stable prices help international trade grow and lower risk for every business operating across borders.</p></div>
+      <div class="panel tint-gold"><h4>An anti-inflation anchor</h4><p>Holding a peg forces a country into restrictive monetary and fiscal policy. That discipline keeps inflation down — though it can be a heavy burden when the economy needs stimulus for unemployment or slow growth.</p></div>
+    </div>
+    <div class="panel" style="margin-top:4px"><p style="color:var(--text)">In short: a fixed rate buys <em>certainty</em> and <em>discipline</em>, but it spends a country's freedom to respond to its own internal problems. Section 2.3 shows exactly what must be surrendered.</p></div>
+  </div>
+</section>
+
+<!-- ============ 21 · FIXED DISADVANTAGES + TERMS ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.2 · The costs &amp; the words</p><h2>The price of a peg — and the right terminology</h2></div>
+    <div class="slide-no">21</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="panel tint-coral" style="align-self:start"><h4>Three real costs</h4><ul class="lst coral"><li><strong>Restrictive by design:</strong> a peg ties the central bank's hands when the economy needs help.</li><li><strong>Costly reserves:</strong> central banks must hold large hard-currency and gold reserves to defend the rate — a growing burden as markets balloon.</li><li><strong>Misalignment:</strong> a fixed rate can sit at the wrong level for years, then must be changed administratively — usually too late, too publicly, and too expensively.</li></ul></div>
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel pear"><h4>When government acts</h4><p><strong>Devaluation</strong> = a government declares its currency worth less. <strong>Revaluation</strong> = worth more.</p></div>
+        <div class="panel tint-sky"><h4>When the market acts</h4><p><strong>Depreciation</strong> = the open market lowers a currency's value. <strong>Appreciation</strong> = the market raises it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 22 · DIVIDER 2.3 ============ -->
+<section class="slide divider" data-section="2.3" data-seclabel="2.3 Impossible Trinity">
+  <div class="sbody">
+    <div class="sec-num">2.3</div>
+    <h1>The impossible trinity</h1>
+    <p class="desc lead">The theoretical core of the chapter. An ideal currency would be stable, fully integrated, and independently managed — but the forces of economics will not let any nation have all three at once. This is the <em>trilemma of international finance</em>.</p>
+    <div class="obj-grid">
+      <div class="panel"><h4>Pick two</h4><p>Choose any two attributes — and you must give up the third.</p></div>
+      <div class="panel"><h4>The tool</h4><p>An explorer lets you choose corners and watch the trade-off appear.</p></div>
+      <div class="panel"><h4>Real economies</h4><p>The U.S., China, and the EU each landed on a different pair.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 23 · THREE ATTRIBUTES ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.3 · The ideal currency</p><h2>Three things every nation wants</h2></div>
+    <div class="slide-no">23</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid three stretch">
+      <div class="panel pear"><h4>1 · Exchange-rate stability</h4><p>A currency's value is fixed against other major currencies, so traders and investors are certain of its worth now and in the near future.</p></div>
+      <div class="panel tint-sky"><h4>2 · Full financial integration</h4><p>Complete freedom of monetary flows — investors can move funds across borders in response to any opportunity or risk.</p></div>
+      <div class="panel tint-gold"><h4>3 · Monetary independence</h4><p>Domestic interest-rate and monetary policy set by the country itself — to fight inflation, combat recession, and chase full employment.</p></div>
+    </div>
+    <div class="panel" style="margin-top:4px"><p style="color:var(--text)">Together these are <em>impossible</em>: economics will not allow a country to hold all three simultaneously. Each economy must choose its own medicine. The next slide lets you pick.</p></div>
+  </div>
+</section>
+
+<!-- ============ 24 · TOOL: IMPOSSIBLE TRINITY ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.3 · Exhibit 2.6 · Live tool</p><h2>The impossible trinity explorer</h2></div>
+    <div class="slide-no">24</div>
+  </div>
+  <div class="sbody">
+    <div class="tool">
+      <span class="tool-tag live">Live tool</span>
+      <p class="tool-help">Click <b>any two</b> corners of the triangle to keep them. The third dims out — that's what you must give up. The explorer names a real economy that made the same choice. <b>Click the boxes to choose.</b></p>
+      <div class="grid narrow-wide stretch">
+        <svg class="viz" id="triSvg" viewBox="0 0 360 320" style="max-height:300px"></svg>
+        <div class="grid" style="gap:12px;align-content:start">
+          <div class="tri-side" id="triOpts">
+            <div class="tri-opt sel" data-tri="stability"><div class="h">Exchange-rate stability<span class="badge">KEPT</span></div><div class="s">A managed or pegged rate.</div></div>
+            <div class="tri-opt sel" data-tri="integration"><div class="h">Full financial integration<span class="badge">KEPT</span></div><div class="s">Free flow of capital across borders.</div></div>
+            <div class="tri-opt gave" data-tri="independence"><div class="h">Monetary independence<span class="badge">GIVEN UP</span></div><div class="s">Your own interest-rate policy.</div></div>
+          </div>
+          <div class="readout"><div class="ro-num" id="triWho" style="font-size:clamp(17px,1.9vw,24px)">European Union member states</div><div class="ro-lbl" id="triWhy">By keeping a shared fixed rate and free capital, EU members surrendered independent monetary policy to the ECB.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 25 · REAL CHOICES ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.3 · Three players</p><h2>How the giants chose</h2></div>
+    <div class="slide-no">25</div>
+  </div>
+  <div class="sbody center">
+    <div class="panel" style="padding:0;overflow:hidden">
+      <table class="dt" style="font-size:clamp(13px,1.1vw,16.5px)">
+        <thead><tr><th>Entity</th><th>Keeps</th><th>Keeps</th><th>Gives up</th></tr></thead>
+        <tbody>
+          <tr><td>United States</td><td>Independent monetary policy</td><td>Free movement of capital</td><td style="color:var(--coral)">A fixed exchange rate (it floats)</td></tr>
+          <tr><td>China</td><td>Independent monetary policy</td><td>A fixed rate of exchange</td><td style="color:var(--coral)">Free movement of capital</td></tr>
+          <tr><td>Europe (EU)</td><td>Free movement of capital</td><td>A fixed rate of exchange</td><td style="color:var(--coral)">Independent monetary policy</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid three stretch" style="margin-top:6px">
+      <div class="panel pear"><h4>U.S. → floats</h4><p>It wants its own monetary policy and open capital, so it lets the dollar float.</p></div>
+      <div class="panel tint-gold"><h4>China → capital controls</h4><p>It manages the yuan and runs its own policy, so it restricts capital flows.</p></div>
+      <div class="panel tint-sky"><h4>EU → one central bank</h4><p>Fixed inside plus free capital meant trading 19 central banks for the ECB.</p></div>
+    </div>
+  </div>
+</section>
+<!-- ============ 26 · DIVIDER 2.4 ============ -->
+<section class="slide divider" data-section="2.4" data-seclabel="2.4 The Euro">
+  <div class="sbody">
+    <div class="sec-num">2.4</div>
+    <h1>A single currency for Europe</h1>
+    <p class="desc lead">From the Treaty of Rome to the launch of the euro, a core of European nations spent four decades fusing separate markets into one. The last barrier was money itself — and removing it forced dramatic choices.</p>
+    <div class="obj-grid">
+      <div class="panel"><h4>The path</h4><p>Four treaties, one currency, and the European Monetary System as the bridge.</p></div>
+      <div class="panel"><h4>The gate</h4><p>Four strict convergence criteria each country had to pass.</p></div>
+      <div class="panel"><h4>The tool</h4><p>A checker that tests whether a country qualifies for the euro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 27 · ROAD TO EURO ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.4 · 1957 – 1999</p><h2>The road to the euro</h2></div>
+    <div class="slide-no">27</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">Even after the 1992 Single Europe program, different currencies still forced consumers and companies to treat each national market separately — and currency risk never went away. A single currency was the way past these last vestiges of separation.</p>
+        <div class="panel"><h4>Four treaties, one market</h4><div class="pillrow"><span class="pill">Rome · 1957</span><span class="pill">Single European Act · 1987</span><span class="pill">Maastricht · 1992</span><span class="pill">Amsterdam · 1997</span></div></div>
+      </div>
+      <div class="panel pear" style="align-self:start"><h4>The EMS bridge · 1979–1999</h4><p>The European Monetary System held member currencies within <em>±2.25%</em> of a central rate through shared, bilateral responsibility. It survived serious crises in 1992 and 1993 — and laid the groundwork for the euro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 28 · MAASTRICHT + CONVERGENCE ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.4 · December 1991</p><h2>Maastricht &amp; the convergence criteria</h2></div>
+    <div class="slide-no">28</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">The Maastricht Treaty set a timetable to replace member currencies with one — eventually named the euro — and to build a full Economic and Monetary Union. To join, a country had to <em>converge</em> to the same performance level.</p>
+        <div class="panel pear"><h4>The four gates</h4><ul class="lst" style="gap:8px"><li><strong>Inflation</strong> ≤ 1.5% above the three lowest-inflation members.</li><li><strong>Long-term interest rates</strong> ≤ 2% above the three lowest.</li><li><strong>Budget deficit</strong> ≤ 3% of GDP.</li><li><strong>Government debt</strong> ≤ 60% of GDP.</li></ul></div>
+      </div>
+      <div class="panel tint-gold" style="align-self:start"><h4>So tough, few could pass</h4><p>The criteria were so demanding that almost no member met them at first — yet <em>11 countries</em> managed to qualify just before 1999. Greece joined two years later. Test a country yourself on the next slide.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 29 · TOOL: CONVERGENCE CHECKER ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.4 · Live tool</p><h2>Euro convergence checker</h2></div>
+    <div class="slide-no">29</div>
+  </div>
+  <div class="sbody">
+    <div class="tool">
+      <span class="tool-tag live">Live tool</span>
+      <p class="tool-help">Move the four sliders to describe a country's economy. The checker tests each Maastricht gate and gives a live verdict on whether it qualifies for the euro. <b>Just drag the sliders.</b> (The three "lowest" reference values are fixed at 1.0% inflation and 3.0% rates for this demo.)</p>
+      <div class="grid two stretch">
+        <div class="grid" style="gap:14px;align-content:start">
+          <div class="ctl"><label>Inflation rate <span class="hintnum" id="ccInfV">2.0%</span></label><input type="range" id="ccInf" min="0" max="8" step="0.1" value="2.0"></div>
+          <div class="ctl"><label>Long-term interest rate <span class="hintnum" id="ccIntV">4.5%</span></label><input type="range" id="ccInt" min="0" max="12" step="0.1" value="4.5"></div>
+          <div class="ctl"><label>Budget deficit, % of GDP <span class="hintnum" id="ccDefV">2.5%</span></label><input type="range" id="ccDef" min="0" max="12" step="0.1" value="2.5"></div>
+          <div class="ctl"><label>Government debt, % of GDP <span class="hintnum" id="ccDebtV">55%</span></label><input type="range" id="ccDebt" min="0" max="150" step="1" value="55"></div>
+        </div>
+        <div class="grid" style="gap:9px;align-content:start">
+          <div class="verdict" id="ccV1"><span class="dot"></span><span></span></div>
+          <div class="verdict" id="ccV2"><span class="dot"></span><span></span></div>
+          <div class="verdict" id="ccV3"><span class="dot"></span><span></span></div>
+          <div class="verdict" id="ccV4"><span class="dot"></span><span></span></div>
+          <div class="readout" style="margin-top:4px"><div class="ro-num" id="ccVerdict">Qualifies for the euro</div><div class="ro-lbl" id="ccVerdictSub">All four convergence criteria are satisfied.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 30 · ECB + LAUNCH ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.4 · 1998 – 1999</p><h2>The ECB and the launch of the euro</h2></div>
+    <div class="slide-no">30</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid two stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel pear"><h4>The European Central Bank</h4><p>Established in 1998 and modeled on Germany's Bundesbank — itself modeled on the U.S. Federal Reserve. The ECB alone sets policy and issues the currency; its single most important mandate is <em>price stability</em>.</p></div>
+        <div class="panel"><h4>January 4, 1999 · launch</h4><p>Eleven states launched the euro: Austria, Belgium, Finland, France, Germany, Ireland, Italy, Luxembourg, the Netherlands, Portugal, and Spain. Greece joined in 2001.</p></div>
+      </div>
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel tint-sky"><h4>Who stayed out</h4><p>The U.K., Sweden, and Denmark kept their own currencies. Denmark manages the krone against the euro through <em>ERM II</em>. The 2016 Brexit vote changed nothing here — the U.K. had never adopted the euro.</p></div>
+        <div class="panel tint-gold"><h4>A smooth start</h4><p>The launch went smoothly because almost every adopter had pegged to the ECU for 20 years. The euro slid at first, then climbed from 2002 to a peak in summer 2008.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 31 · EUROZONE TODAY ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.4 · Benefits &amp; costs</p><h2>The eurozone today</h2></div>
+    <div class="slide-no">31</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="statrow three">
+          <div class="stat"><span class="big">19</span><span class="lbl">of 28 EU members used the euro by January 2018</span></div>
+          <div class="stat"><span class="big sky">5</span><span class="lbl">non-EU users: Montenegro, Andorra, Monaco, San Marino, Vatican City</span></div>
+          <div class="stat"><span class="big gold">20</span><span class="lbl">years most adopters had already pegged to the ECU</span></div>
+        </div>
+        <div class="panel pear"><h4>Three benefits</h4><ul class="lst" style="gap:6px"><li>Cheaper <strong>transaction costs</strong> inside the zone.</li><li>Reduced <strong>currency risk</strong> and exchange-rate uncertainty.</li><li><strong>Price transparency</strong> and stronger price competition.</li></ul></div>
+      </div>
+      <div class="panel tint-coral" style="align-self:start"><h4>The one big cost</h4><p>The loss of <em>monetary independence</em> — a continuing challenge. The fiscal crises in Greece, Portugal, and Ireland raised hard questions about the arrangement. This is the impossible trinity playing out in real life.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 32 · DIVIDER 2.5 ============ -->
+<section class="slide divider" data-section="2.5" data-seclabel="2.5 Chinese RMB">
+  <div class="sbody">
+    <div class="sec-num">2.5</div>
+    <h1>Internationalization of the Chinese RMB</h1>
+    <p class="desc lead">"Crossing the stream by feeling the stones." Deng Xiaoping's phrase captures China's careful, gradual march toward a global currency. The renminbi is rising — but slowly, and still far below its economic weight.</p>
+    <div class="obj-grid">
+      <div class="panel"><h4>Two markets</h4><p>An onshore CNY and an offshore CNH, kept separate by Beijing.</p></div>
+      <div class="panel"><h4>Three degrees</h4><p>Trade use, investment use, and reserve-currency status.</p></div>
+      <div class="panel"><h4>One dilemma</h4><p>The Triffin Dilemma any reserve currency must confront.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 33 · RMB VALUATION + TWO MARKET ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.5 · Controlled, but spreading</p><h2>Renminbi valuation &amp; the two-market structure</h2></div>
+    <div class="slide-no">33</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid two stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">Trading is tightly controlled by the People's Bank of China, which sets a daily central parity and allows trading within <em>±1%</em> of it. The yuan was fixed at 8.278 to the dollar from 1994 to 2005, then put on a slow, managed revaluation path.</p>
+        <div class="panel pear"><h4>Onshore · CNY</h4><p>A two-tier market inside China — retail plus interbank — under a managed float since mid-2005, traded through the CFETS system.</p></div>
+      </div>
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel tint-sky"><h4>Offshore · CNH</h4><p>Grown from a Hong Kong base, with preferred access back to the onshore market. Fueled by RMB-denominated <em>Panda</em> and <em>Dim Sum</em> bonds from McDonald's, Caterpillar, and the World Bank.</p></div>
+        <div class="panel"><h4>Trading hubs go global</h4><p>Beijing has granted special clearing status to banks from London to Hong Kong to New York — extending the offshore market worldwide.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 34 · THREE DEGREES ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.5 · A ladder of three rungs</p><h2>Three degrees of internationalization</h2></div>
+    <div class="slide-no">34</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid three stretch">
+      <div class="panel pear"><h4>1 · Trade use</h4><p>The currency becomes readily usable for trade. Yet a 2019 IMF study found <em>93%</em> of Chinese imports and <em>95%</em> of exports were still invoiced in U.S. dollars — the RMB "punches far below its weight."</p></div>
+      <div class="panel tint-sky"><h4>2 · Investment use</h4><p>Use in cross-border investment — a zone of deep caution. Open the gates and the RMB could be driven up, hurting exports; or savings could flee abroad chasing higher rates (<em>capital flight</em>).</p></div>
+      <div class="panel tint-gold"><h4>3 · Reserve currency</h4><p>Held in central-bank reserves as an <em>anchor currency</em>. Forecasts of the RMB's share of global reserves ranged from 15% to 50% by 2024.</p></div>
+    </div>
+    <p class="note">China is about 15% of the global economy and joined the WTO in 2001 — yet its currency is still not freely convertible.</p>
+  </div>
+</section>
+
+<!-- ============ 35 · TRIFFIN ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.5 · The reserve-currency trap</p><h2>The Triffin Dilemma</h2></div>
+    <div class="slide-no">35</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="quote"><p>"The potential conflict in objectives between domestic monetary policy and external policy when a country's currency is used as a reserve currency."</p><p class="cite">— The Triffin Dilemma (a.k.a. the Triffin Paradox)</p></div>
+        <p class="lead">To supply the world with reserves, a reserve-currency country must run persistent deficits — dumping its currency abroad and becoming internationally indebted. That is a burden many nations would rather avoid.</p>
+      </div>
+      <div class="panel pear" style="align-self:start"><h4>The reluctant reserves</h4><p>Both <strong>Japan</strong> and <strong>Switzerland</strong> worked for decades to <em>prevent</em> their currencies from gaining wider use — precisely because of these complications.</p><p style="margin-top:10px">China's RMB, however, may eventually find it has no choice. When the world wants a reserve currency, the global market may simply decide.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 36 · DIVIDER 2.6 ============ -->
+<section class="slide divider" data-section="2.6" data-seclabel="2.6 Emerging Markets">
+  <div class="sbody">
+    <div class="sec-num">2.6</div>
+    <h1>Emerging markets &amp; regime choices</h1>
+    <p class="desc lead">Rising capital mobility has pushed emerging markets toward two extremes — free floating, or a rigidly fixed regime like a currency board or dollarization. Is this so-called bipolar choice really inevitable?</p>
+    <div class="obj-grid">
+      <div class="panel"><h4>Currency boards</h4><p>100% foreign-reserve backing — and Argentina's cautionary tale.</p></div>
+      <div class="panel"><h4>Dollarization</h4><p>Adopting the dollar outright: Ecuador, El Salvador, Zimbabwe.</p></div>
+      <div class="panel"><h4>Reserve currencies</h4><p>What lies ahead for the dollar, the euro, and digital money.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 37 · CURRENCY BOARDS ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.6 · The hardest peg but one</p><h2>Currency boards &amp; Argentina's experiment</h2></div>
+    <div class="slide-no">37</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid two stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">A currency board commits a central bank to back its <em>entire</em> money supply with foreign reserves. No domestic currency can be issued without first acquiring an equal unit of foreign exchange. Eight countries, including Hong Kong, use one.</p>
+        <div class="panel pear"><h4>Argentina · 1991</h4><p>Pegged the peso to the dollar one-to-one, with every peso backed by gold or dollars held in Argentine banks. Money could grow only as the country <em>earned</em> dollars through trade — a built-in brake on inflation.</p></div>
+      </div>
+      <div class="panel tint-coral" style="align-self:start"><h4>January 2002 · collapse</h4><p>The market never fully trusted the peg — banks paid higher rates on peso deposits than dollar ones, pricing in the risk. After years of recession and turmoil, the board ended: the peso went from 1.00 to 1.40 per dollar, then floated and fell sharply within days. A decade-long experiment was over. Simulate it next.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 38 · TOOL: CURRENCY BOARD SIM ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.6 · Live tool</p><h2>Currency board simulator</h2></div>
+    <div class="slide-no">38</div>
+  </div>
+  <div class="sbody">
+    <div class="tool">
+      <span class="tool-tag live">Live tool</span>
+      <p class="tool-help">A currency board can only issue pesos it can fully back with dollars. Move the slider to set how many dollars the country has earned, then hit a <b>capital-flight shock</b> to see why the system is fragile. <b>Drag, then click.</b></p>
+      <div class="grid narrow-wide stretch">
+        <svg class="viz" id="cbSvg" viewBox="0 0 360 200" style="max-height:220px"></svg>
+        <div class="grid" style="gap:12px;align-content:start">
+          <div class="ctl"><label>U.S. dollar reserves earned through trade <span class="hintnum" id="cbResV">$1,000M</span></label><input type="range" id="cbRes" min="200" max="3000" step="50" value="1000"></div>
+          <div class="grid two stretch">
+            <div class="readout"><div class="ro-num" id="cbPeso">1,000M</div><div class="ro-lbl">Maximum pesos that can circulate (1:1 backing)</div></div>
+            <div class="readout"><div class="ro-num gold" id="cbBacking">100%</div><div class="ro-lbl">Share of pesos fully backed by reserves</div></div>
+          </div>
+          <div class="controls"><button class="btn" id="cbShock">⚡ Capital-flight shock</button><button class="btn ghost" id="cbReset">Reset</button></div>
+          <div class="verdict pass" id="cbStatus"><span class="dot"></span><span id="cbStatusTxt">Healthy: every peso in circulation is backed by a dollar in reserve.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 39 · DOLLARIZATION ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.6 · Adopting the dollar</p><h2>Dollarization, from Panama to Bitcoin</h2></div>
+    <div class="slide-no">39</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">Dollarization means making the U.S. dollar your official currency. Sound policy "no longer depends on the discipline of domestic policymakers" — the exchange rate is fixed forever. But the trade-offs are steep.</p>
+        <div class="grid three stretch">
+          <div class="panel"><h4>Panama</h4><p>Has used the dollar since <em>1907</em>.</p></div>
+          <div class="panel"><h4>Ecuador · 2000</h4><p>After the sucre crashed to <em>25,000/$</em>, it became the largest dollar adopter.</p></div>
+          <div class="panel"><h4>El Salvador · 2001</h4><p>Lowest inflation in Central America (~2%) — and in 2021, the first nation to make <em>Bitcoin</em> legal tender.</p></div>
+        </div>
+      </div>
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel tint-coral"><h4>Three costs</h4><ul class="lst coral" style="gap:6px"><li>Loss of monetary <strong>sovereignty</strong>.</li><li>Loss of <strong>seigniorage</strong> — the profit from printing money.</li><li>No <strong>lender of last resort</strong> in a crisis.</li></ul></div>
+        <div class="panel pear"><h4>Zimbabwe's saga</h4><p>Hyperinflation forced it to abandon its dollar in 2009 for a basket of foreign currencies, then a 2019 "zollar," then foreign currencies again in 2020 — with inflation topping <em>350%</em>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 40 · TOOL: CROSS-RATE CONVERTER ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2 · Practice · Live tool</p><h2>Exchange-rate &amp; cross-rate converter</h2></div>
+    <div class="slide-no">40</div>
+  </div>
+  <div class="sbody">
+    <div class="tool">
+      <span class="tool-tag live">Live tool</span>
+      <p class="tool-help">The everyday math behind the whole chapter. Enter an amount and pick two currencies; the converter shows the result <b>and</b> derives the cross-rate between them. Rates are editable, so you can drop in any day's numbers. <b>Type and choose.</b></p>
+      <div class="controls">
+        <div class="ctl" style="flex:1;min-width:130px"><label>Amount</label><input type="number" id="fxAmt" value="349" step="1"></div>
+        <div class="ctl" style="min-width:150px"><label>From</label><select id="fxFrom"></select></div>
+        <div class="ctl" style="min-width:150px"><label>To</label><select id="fxTo"></select></div>
+        <button class="btn" id="fxSwap" style="margin-bottom:1px">⇄ Swap</button>
+      </div>
+      <div class="grid wide-narrow stretch">
+        <div class="readout"><div class="ro-num" id="fxResult">— </div><div class="ro-lbl" id="fxResultSub">converted amount</div></div>
+        <div class="grid two stretch">
+          <div class="readout"><div class="ro-num gold" id="fxCross" style="font-size:clamp(16px,1.7vw,22px)">—</div><div class="ro-lbl">cross-rate (1 unit From → To)</div></div>
+          <div class="readout"><div class="ro-num sky" id="fxCrossR" style="font-size:clamp(16px,1.7vw,22px)">—</div><div class="ro-lbl">reverse (1 unit To → From)</div></div>
+        </div>
+      </div>
+      <p class="note" id="fxNote">Each rate is quoted against the U.S. dollar; the cross-rate is found by dividing one dollar rate by the other.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 41 · RESERVE CURRENCIES ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>2.6 · What lies ahead</p><h2>The bipolar choice &amp; reserve currencies</h2></div>
+    <div class="slide-no">41</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid two stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel pear"><h4>Institutions over regimes</h4><p>Calvo &amp; Mishkin (2003): the choice of exchange-rate regime is <em>second-order</em>. What really matters is good fiscal, financial, and monetary institutions. In a 1999 poll, 9 of 10 Mexicans preferred dollarization to a floating peso — a vote of no confidence in their own institutions.</p></div>
+        <div class="panel"><h4>From rules to cooperation</h4><p>The gold standard needed only rules; Bretton Woods needed cooperation; the EMS was a hybrid. Today's system has <em>no rules</em> and varying cooperation.</p></div>
+      </div>
+      <div class="panel tint-gold" style="align-self:start"><h4>The dollar endures — for now</h4><p>An IMF study finds the dollar still dominant, with financial links and <em>inertia</em> implying its dominance will persist. But history shows sudden changes — and the rise of <strong>digital currencies</strong> could accelerate the shift to a new reserve landscape. That is the mini-case ahead.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 42 · DIVIDER MINI-CASE ============ -->
+<section class="slide divider" data-section="minicase" data-seclabel="Mini-Case · Digital Yuan">
+  <div class="sbody">
+    <div class="sec-num" style="-webkit-text-stroke-color:var(--gold);">¥</div>
+    <h1>Mini-case: the promise of the digital yuan</h1>
+    <p class="desc lead">"These 'govcoins' are a new incarnation of money. They promise to make finance work better but also to shift power from individuals to the state." China leads the world toward a central-bank digital currency — the e-CNY.</p>
+    <div class="obj-grid">
+      <div class="panel"><h4>The challengers</h4><p>Cryptocurrencies and mobile wallets that bypass banks.</p></div>
+      <div class="panel"><h4>The response</h4><p>A central-bank digital currency built on three BIS principles.</p></div>
+      <div class="panel"><h4>The stakes</h4><p>Privacy, monetary sovereignty, and the dollar's global reach.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 43 · CRYPTO + WALLETS ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>Mini-case · Two threats</p><h2>Cryptocurrencies &amp; mobile wallets</h2></div>
+    <div class="slide-no">43</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid two stretch">
+      <div class="panel pear"><h4>Cryptocurrency · the anti-bank money</h4><p>A digital currency secured by cryptography. Bitcoin (2009) and blockchain let value move across borders without banks or government backing — disruptive and, to regulators, alarming. Ethereum, Ripple, Litecoin, NEO, and IOTA followed.</p></div>
+      <div class="panel tint-sky"><h4>Mobile wallets · outside the banks</h4><p>PayPal, AliPay, and WeChat Pay let people buy and sell without cash, checks, or cards — also outside the banking system. AliPay (Alibaba, 2004) surpassed PayPal in 2013; by 2020 AliPay and WeChat Pay together ran <em>over 50%</em> of China's digital payments.</p></div>
+    </div>
+    <div class="panel tint-coral" style="margin-top:4px"><p style="color:var(--text)">That private power worried Beijing. Ant Group's <em>$34 billion</em> IPO was halted in October 2020, founder Jack Ma withdrew from view, lending was reined in — and the launch of the digital yuan accelerated.</p></div>
+  </div>
+</section>
+
+<!-- ============ 44 · CBDC + BIS ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>Mini-case · Why central banks act</p><h2>Central-bank digital currencies</h2></div>
+    <div class="slide-no">44</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">A CBDC could restructure the entire financial system. Why hold money at a commercial bank — which can fail — when you could hold it directly with a central bank, which cannot? But then where would banks find deposits to lend?</p>
+        <div class="panel pear"><h4>Two motives</h4><ul class="lst" style="gap:6px"><li>If private online payments <strong>fail</strong>, the central bank is the lender of last resort.</li><li>Private wallet providers are gaining <strong>monopoly power</strong> — and unregulated fees.</li></ul></div>
+      </div>
+      <div class="panel tint-gold" style="align-self:start"><h4>The BIS three principles</h4><ul class="lst gold"><li><strong>Do no harm</strong> — don't disrupt monetary &amp; financial stability.</li><li><strong>Coexistence</strong> — sit alongside cash and commercial banks.</li><li><strong>Innovation &amp; efficiency</strong> — improve things without creating winners and losers.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 45 · DIGITAL YUAN ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>Mini-case · The e-CNY</p><h2>The digital yuan in practice</h2></div>
+    <div class="slide-no">45</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid two stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">The digital yuan lives on a phone — or a card for the less tech-savvy — and replaces paper money one-for-one, distributed through commercial banks. It needs no Wi-Fi, using near-field communication over about 4 cm.</p>
+        <div class="panel pear"><h4>Early tests · 2020</h4><p>A Suzhou lottery handed out <em>20 million yuan ($3.1M)</em> in 200-yuan red envelopes. Within months over 100,000 people downloaded the app. McDonald's and Starbucks signed on; the currency carries Mao Zedong's image and charges <em>no fees</em>.</p></div>
+      </div>
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel tint-sky"><h4>Best of both worlds</h4><p>It blends the strengths of crypto and mobile wallets with none of the drawbacks: no fees, no internet requirement, full government backing.</p></div>
+        <div class="panel tint-coral"><h4>And the concerns</h4><p>The money could carry an <em>expiration date</em>, and the government could track every transaction by every person. Beijing offers "controllable anonymity" as reassurance. (The Bahamas' sand dollar, Oct 2020, was actually the first official CBDC.)</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 46 · TOOL: DIGITAL MONEY SHOWDOWN ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>Mini-case · Live tool</p><h2>Digital money showdown</h2></div>
+    <div class="slide-no">46</div>
+  </div>
+  <div class="sbody">
+    <div class="tool">
+      <span class="tool-tag live">Live tool</span>
+      <p class="tool-help">Pick what matters most to you, and the tool highlights which kind of money fits best — comparing cash, cryptocurrency, a mobile wallet, and the digital yuan. <b>Click the priorities.</b></p>
+      <div class="chipset" id="dmChips">
+        <button class="chip on" data-dm="fees">No fees</button>
+        <button class="chip" data-dm="offline">Works offline</button>
+        <button class="chip" data-dm="privacy">Strong privacy</button>
+        <button class="chip on" data-dm="backing">Government backing</button>
+        <button class="chip" data-dm="crossborder">Easy across borders</button>
+      </div>
+      <div class="cmp" id="dmGrid" style="grid-template-columns:1.2fr 1fr 1fr 1fr 1fr"></div>
+      <div class="verdict pass" id="dmVerdict"><span class="dot"></span><span id="dmVerdictTxt">Best match for your priorities: the digital yuan.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 47 · INTERNATIONAL REACH ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>Mini-case · Geopolitics of money</p><h2>International reach &amp; dollar weaponization</h2></div>
+    <div class="slide-no">47</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <p class="lead">China frames the digital yuan as a step toward <em>monetary sovereignty</em> against dollar dominance — and the West worries it could one day challenge the dollar as the premier reserve currency. But capital controls remain a barrier to the yuan's global growth.</p>
+        <div class="panel pear"><h4>The SWIFT chokepoint</h4><p>Dollar cross-border payments flow through SWIFT — a network of more than <em>20,000</em> banks dominated by the dollar. Washington has used it to lock out countries from North Korea to Myanmar: "dollar weaponization."</p></div>
+      </div>
+      <div class="panel tint-gold" style="align-self:start"><h4>Domestic, for now</h4><p>In 2021 China ran cross-border pilots with the BIS and the central banks of Thailand, Hong Kong, and the UAE. But cross-border money is driven by multinationals — who still prize freedom from capital controls and a degree of privacy. The yuan's domestic success is taken as given; its global future is not.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 48 · MINI-CASE QUESTIONS ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>Mini-case · Discuss</p><h2>Questions for the room</h2></div>
+    <div class="slide-no">48</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid three stretch">
+      <div class="panel pear"><h4>Q1 · Motive</h4><p>Is the digital yuan really meant to stop private enterprise — crypto and mobile apps — from capturing the market for money?</p></div>
+      <div class="panel tint-sky"><h4>Q2 · The banks</h4><p>What role is left for commercial banks, which employ hundreds of thousands in China? Would Beijing make them obsolete?</p></div>
+      <div class="panel tint-gold"><h4>Q3 · Pros vs cons</h4><p>Do the benefits of digital currency outweigh the costs? Could the cons be "fixed" enough for the U.S. or EU to adopt one?</p></div>
+    </div>
+    <div class="panel" style="margin-top:4px"><p style="color:var(--text)">Use the <em>Digital Money Showdown</em> tool (slide 46) and the <em>Impossible Trinity Explorer</em> (slide 24) as evidence when you argue your position.</p></div>
+  </div>
+</section>
+
+<!-- ============ 49 · TOOL: GLOSSARY ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>Reference · Live tool</p><h2>Chapter 2 glossary explorer</h2></div>
+    <div class="slide-no">49</div>
+  </div>
+  <div class="sbody">
+    <div class="tool" style="min-height:0">
+      <span class="tool-tag live">Live tool</span>
+      <p class="tool-help">Every key term from the chapter, searchable. Type a word — or filter by section — to find its plain-language definition. <b>Just start typing.</b></p>
+      <div class="controls">
+        <div class="ctl" style="flex:1;min-width:200px"><label>Search terms</label><input type="text" id="glSearch" placeholder="e.g. seigniorage, currency board, SDR..."></div>
+        <div class="ctl" style="min-width:160px"><label>Filter by section</label><select id="glFilter"></select></div>
+        <span class="gcount" id="glCount" style="align-self:flex-end;padding-bottom:11px"></span>
+      </div>
+      <div class="gloss-list" id="glList" style="max-height:min(46vh,420px)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 50 · SUMMARY ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>Wrap-up</p><h2>Five things to remember</h2></div>
+    <div class="slide-no">50</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid" style="gap:12px">
+      <div class="grid two stretch">
+        <div class="panel pear"><h4>1 · The system evolved in eras</h4><p>Gold standard → interwar floating → Bretton Woods' dollar-gold system → free floating since 1973 → today's emerging era. The dollar's convertibility to gold ended in August 1971.</p></div>
+        <div class="panel tint-sky"><h4>2 · The impossible trinity rules all</h4><p>No nation can hold exchange-rate stability, full financial integration, and monetary independence at once. The U.S., China, and the EU each chose a different pair.</p></div>
+      </div>
+      <div class="grid three stretch">
+        <div class="panel"><h4>3 · The euro</h4><p>Cheaper transactions, less currency risk, and price transparency — bought with the loss of monetary independence.</p></div>
+        <div class="panel"><h4>4 · The RMB rises slowly</h4><p>Moving toward a top-tier role, but still not freely convertible and facing the Triffin Dilemma.</p></div>
+        <div class="panel tint-gold"><h4>5 · Digital money looms</h4><p>The dollar and euro still dominate reserves — but digital currencies, led by the digital yuan, may reshape the landscape.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 51 · REFERENCES / CLOSE ============ -->
+<section class="slide">
+  <div class="shead">
+    <div class="shead-l"><p class="kicker"><span class="tick"></span>Sources &amp; thanks</p><h2>References</h2></div>
+    <div class="slide-no">51</div>
+  </div>
+  <div class="sbody center">
+    <div class="grid wide-narrow stretch">
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="panel"><h4>Primary text</h4><ul class="lst" style="gap:7px"><li>Eiteman, Stonehill &amp; Moffett, <strong>Multinational Business Finance</strong>, 16th Global Edition — Chapter 2, "International Monetary System," and the end-of-book Glossary.</li><li>Mini-case: "The Promise of the Digital Yuan," Thunderbird School of Global Management (2021).</li></ul></div>
+        <div class="panel"><h4>Cited within the chapter</h4><ul class="lst" style="gap:7px"><li>McKinnon, <em>The Rules of the Game</em> (1993); Calvo &amp; Mishkin, <em>The Mirage of Exchange Rate Regimes</em> (2003).</li><li>IMF, <em>Annual Report on Exchange Arrangements</em>; Habermeier et al., IMF WP/09/211; Iancu et al., <em>Reserve Currencies in an Evolving International Monetary System</em> (2020).</li></ul></div>
+      </div>
+      <div class="panel pear" style="align-self:start"><h4>Built for FIRE 473</h4><p>An interactive companion to Chapter 2 — ten live tools, no setup, runnable straight from this file.</p><div class="pillrow" style="margin-top:12px"><span class="pill">▶ 10 live tools</span><span class="pill">⌨ Use ← → to navigate</span></div><p class="note" style="margin-top:12px">Press <b style="color:var(--pear-bright)">Home</b> to jump back to the start.</p></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.slides -->
+
+  <!-- ============ NAVIGATION FOOTER ============ -->
+  <div class="nav">
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="navrow">
+      <div class="brand">FIRE&nbsp;473 &middot; <b>Chapter&nbsp;2</b></div>
+      <div class="seclist" id="secRail"></div>
+      <div class="navctl">
+        <button class="iconbtn" id="prev" type="button" aria-label="Previous slide" title="Previous (left arrow)">&lsaquo;</button>
+        <span class="count" id="count">1 / 51</span>
+        <button class="iconbtn" id="next" type="button" aria-label="Next slide" title="Next (right arrow)">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.deck -->
+
+<script>
+/* ============================================================================
+   International Monetary System · FIRE 473 · Chapter 2
+   Self-contained deck engine + 10 interactive tools. Vanilla JS, runs from file://
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : (d || 0); }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  /* ----------------------------------------------------------------------
+     CORE DECK NAVIGATION
+     -------------------------------------------------------------------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var idx = 0;
+
+  var bar = $('progressBar');
+  var countEl = $('count');
+  var rail = $('secRail');
+
+  var sections = [];
+  slides.forEach(function (s, i) {
+    if (s.hasAttribute('data-section')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = s.getAttribute('data-seclabel') || ('\u00a7' + i);
+      btn.addEventListener('click', function () { go(i); });
+      rail.appendChild(btn);
+      sections.push({ index: i, btn: btn });
+    }
+  });
+
+  function activeSection(i) {
+    var cur = 0;
+    for (var k = 0; k < sections.length; k++) { if (sections[k].index <= i) cur = k; }
+    return cur;
+  }
+
+  function go(n) {
+    n = clamp(n, 0, total - 1);
+    if (slides[idx]) slides[idx].classList.remove('active');
+    idx = n;
+    slides[idx].classList.add('active');
+    if (bar) bar.style.width = (total > 1 ? (idx / (total - 1)) * 100 : 100) + '%';
+    if (countEl) countEl.textContent = (idx + 1) + ' / ' + total;
+    var cs = activeSection(idx);
+    sections.forEach(function (sec, k) { sec.btn.classList.toggle('active', k === cs); });
+    slides[idx].scrollTop = 0;
+  }
+
+  var prevBtn = $('prev'), nextBtn = $('next');
+  if (prevBtn) prevBtn.addEventListener('click', function () { go(idx - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { go(idx + 1); });
+
+  document.addEventListener('keydown', function (e) {
+    var el = e.target;
+    var tag = (el && el.tagName) ? el.tagName.toLowerCase() : '';
+    if (tag === 'input') {
+      var t = (el.type || '').toLowerCase();
+      if (t === 'range') {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') return;
+        return; // ignore other keys while a slider is focused
+      }
+      return; // typing in text / number / search
+    }
+    if (tag === 'textarea' || tag === 'select') return;
+
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case ' ': case 'Spacebar':
+        e.preventDefault(); go(idx + 1); break;
+      case 'ArrowLeft': case 'PageUp':
+        e.preventDefault(); go(idx - 1); break;
+      case 'Home': e.preventDefault(); go(0); break;
+      case 'End': e.preventDefault(); go(total - 1); break;
+      default: break;
+    }
+  });
+
+  /* ----------------------------------------------------------------------
+     SVG donut helpers
+     -------------------------------------------------------------------- */
+  function polar(cx, cy, r, deg) {
+    var a = (deg - 90) * Math.PI / 180;
+    return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+  }
+  function arcPath(cx, cy, rOut, rIn, a0, a1) {
+    var p0 = polar(cx, cy, rOut, a0), p1 = polar(cx, cy, rOut, a1);
+    var p2 = polar(cx, cy, rIn, a1), p3 = polar(cx, cy, rIn, a0);
+    var large = (a1 - a0) > 180 ? 1 : 0;
+    return 'M' + p0.x.toFixed(2) + ' ' + p0.y.toFixed(2) +
+      ' A' + rOut + ' ' + rOut + ' 0 ' + large + ' 1 ' + p1.x.toFixed(2) + ' ' + p1.y.toFixed(2) +
+      ' L' + p2.x.toFixed(2) + ' ' + p2.y.toFixed(2) +
+      ' A' + rIn + ' ' + rIn + ' 0 ' + large + ' 0 ' + p3.x.toFixed(2) + ' ' + p3.y.toFixed(2) + ' Z';
+  }
+
+  /* ======================================================================
+     TOOL 1 — TIME MACHINE
+     ==================================================================== */
+  (function timeMachine() {
+    var range = $('tlRange'); if (!range) return;
+    var fill = $('tlFill'), stops = $('tlStops');
+    var eraEl = $('tlEra'), yrEl = $('tlYears'), trEl = $('tlTrade'), ecEl = $('tlEcon'), stEl = $('tlStory');
+    var playBtn = $('tlPlay'), pBtn = $('tlPrev'), nBtn = $('tlNext');
+
+    var eras = [
+      { name: 'Classical Gold Standard', yrs: '1879 \u2013 1913', tag: '1879',
+        trade: 'Trade dominated capital flows.',
+        econ: 'Rising world trade with limited capital flows.',
+        story: 'Every currency is convertible into a fixed weight of gold, so exchange rates barely move and money supply is leashed to gold reserves. World trade flourishes \u2014 until World War I interrupts the free movement of gold.' },
+      { name: 'Interwar Years', yrs: '1914 \u2013 1944', tag: '1914',
+        trade: 'Rising barriers to trade and capital flows.',
+        econ: 'Protectionism, nationalism, and the Great Depression.',
+        story: 'Currencies float against gold and each other, but speculators sell weak currencies short and the system never settles. World trade shrinks and the Gold Bloc finally collapses by 1936.' },
+      { name: 'Bretton Woods', yrs: '1944 \u2013 1973', tag: '1944',
+        trade: 'Capital flows begin to dominate trade.',
+        econ: 'Expanded, increasingly open economies.',
+        story: 'A dollar-based system: only the dollar is convertible to gold at $35 an ounce, and every other currency pegs to the dollar within \u00b11%. The IMF and the World Bank are born here.' },
+      { name: 'Fixed Exchange Rates', yrs: '1945 \u2013 1973', tag: '1960',
+        trade: 'Capital flows dominate trade.',
+        econ: 'Persistent U.S. deficits strain the gold link.',
+        story: 'The dollar anchors the entire web of rates \u2014 but the U.S. runs growing deficits. In 1971 it loses nearly a third of its gold; Nixon ends convertibility, and by March 1973 the major currencies float.' },
+      { name: 'Floating Exchange Rates', yrs: '1973 \u2013 1997', tag: '1973',
+        trade: 'Market forces set most exchange rates.',
+        econ: 'Volatile but flexible; capital drives growth.',
+        story: 'Currencies become largely market-driven. Volatility rises sharply \u2014 the EMS launches in 1979, the dollar peaks in 1985, the EMS crisis hits in 1992 \u2014 but rates now adjust on their own.' },
+      { name: 'Emerging Era', yrs: '1997 \u2013 today', tag: '1997',
+        trade: 'Selected emerging markets open their capital.',
+        econ: 'Capital flows drive global development.',
+        story: 'After the 1997 Asian crisis, the system begins embracing major emerging-market currencies, led by the Chinese renminbi. Today it is a global eclectic of fixed, floating, and everything in between.' }
+    ];
+
+    var n = eras.length, html = '';
+    for (var i = 0; i < n; i++) {
+      var pct = (i / (n - 1)) * 100;
+      html += '<div class="tl-stop" data-i="' + i + '" style="left:' + pct + '%"><span class="yr">' + eras[i].tag + '</span></div>';
+    }
+    stops.innerHTML = html;
+    var stopEls = stops.querySelectorAll('.tl-stop');
+    Array.prototype.forEach.call(stopEls, function (el) {
+      el.addEventListener('click', function () { stopPlay(); setEra(parseInt(el.getAttribute('data-i'), 10)); });
+    });
+
+    function render(i) {
+      var e = eras[i];
+      eraEl.textContent = e.name; yrEl.textContent = e.yrs;
+      trEl.textContent = e.trade; ecEl.textContent = e.econ; stEl.textContent = e.story;
+      fill.style.width = ((i / (n - 1)) * 100) + '%';
+      Array.prototype.forEach.call(stopEls, function (el, k) {
+        el.classList.toggle('done', k <= i);
+        el.classList.toggle('cur', k === i);
+      });
+    }
+    function setEra(i) { i = clamp(i, 0, n - 1); range.value = i; render(i); }
+
+    var playing = false, timer = null;
+    function stopPlay() { playing = false; if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '\u25b6 Play'; }
+    function startPlay() {
+      if (parseInt(range.value, 10) >= n - 1) setEra(0);
+      playing = true; playBtn.textContent = '\u23f8 Pause';
+      timer = setInterval(function () {
+        var cur = parseInt(range.value, 10);
+        if (cur >= n - 1) { stopPlay(); return; }
+        setEra(cur + 1);
+      }, 1600);
+    }
+
+    range.addEventListener('input', function () { stopPlay(); render(parseInt(range.value, 10)); });
+    pBtn.addEventListener('click', function () { stopPlay(); setEra(parseInt(range.value, 10) - 1); });
+    nBtn.addEventListener('click', function () { stopPlay(); setEra(parseInt(range.value, 10) + 1); });
+    playBtn.addEventListener('click', function () { if (playing) stopPlay(); else startPlay(); });
+
+    render(0);
+  })();
+
+  /* ======================================================================
+     TOOL 2 — GOLD PARITY CALCULATOR
+     ==================================================================== */
+  (function goldParity() {
+    var a = $('gpA'); if (!a) return;
+    var as = $('gpAS'), b = $('gpB'), bs = $('gpBS');
+    var r1 = $('gpRate'), r2 = $('gpRate2'), ex = $('gpExplain');
+
+    function fmt(x) {
+      if (x >= 100) return x.toFixed(2);
+      if (x >= 1) return x.toFixed(4);
+      return x.toFixed(4);
+    }
+    function calc() {
+      var av = num(a.value), bv = num(b.value);
+      var sa = (as.value || 'A').trim(), sb = (bs.value || 'B').trim();
+      if (av <= 0 || bv <= 0) {
+        r1.textContent = '\u2014'; r2.textContent = '\u2014';
+        ex.textContent = 'Enter a positive gold price in each currency to see the parity.';
+        return;
+      }
+      var aPerB = av / bv, bPerA = bv / av;
+      r1.textContent = sa + fmt(aPerB) + ' / ' + sb + '1.00';
+      r2.textContent = sb + fmt(bPerA) + ' / ' + sa + '1.00';
+      ex.textContent = 'One ounce of gold costs ' + sa + av + ' and ' + sb + bv + '. Because both monies are redeemable for that same ounce, ' + sb + '1 must equal ' + sa + aPerB.toFixed(4) + '. The parity holds as long as both stay convertible into gold.';
+    }
+    [a, as, b, bs].forEach(function (el) {
+      el.addEventListener('input', calc);
+      el.addEventListener('change', calc);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gp]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var parts = btn.getAttribute('data-gp').split('|');
+        a.value = parts[0]; as.value = parts[1]; b.value = parts[2]; bs.value = parts[3];
+        calc();
+      });
+    });
+    calc();
+  })();
+
+  /* ======================================================================
+     TOOL 3 — SDR BASKET BUILDER
+     ==================================================================== */
+  (function sdrBasket() {
+    var amt = $('sdrAmt'); if (!amt) return;
+    var sU = $('sdrUSD'), sE = $('sdrEUR'), sR = $('sdrRMB');
+    var vU = $('sdrUSDv'), vE = $('sdrEURv'), vR = $('sdrRMBv');
+    var reset = $('sdrReset'), chart = $('sdrChart');
+    var basketEl = $('sdrBasket'), singleEl = $('sdrSingle'), note = $('sdrNote');
+
+    var W = [
+      { k: 'USD', w: 41.73, c: '#9BDB45' },
+      { k: 'EUR', w: 30.93, c: '#E3B43C' },
+      { k: 'RMB', w: 10.92, c: '#E8765A' },
+      { k: 'JPY', w: 8.33, c: '#5DB9CC' },
+      { k: 'GBP', w: 8.09, c: '#AE8FE2' }
+    ];
+
+    function draw(vals) {
+      // donut on the left
+      var cx = 96, cy = 110, rO = 74, rI = 46, ang = 0, s = '';
+      for (var i = 0; i < W.length; i++) {
+        var sweep = (W[i].w / 100) * 360;
+        s += '<path d="' + arcPath(cx, cy, rO, rI, ang, ang + sweep) + '" fill="' + W[i].c + '" stroke="#0B1207" stroke-width="2"></path>';
+        ang += sweep;
+      }
+      s += '<text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" fill="#F3F7EC" font-size="15" font-weight="700">SDR</text>';
+      s += '<text x="' + cx + '" y="' + (cy + 13) + '" text-anchor="middle" fill="#AEBBA0" font-size="9">5-currency basket</text>';
+      // legend on the right with live per-currency values
+      var lx = 212, ly = 36;
+      for (var j = 0; j < W.length; j++) {
+        var yy = ly + j * 34;
+        s += '<rect x="' + lx + '" y="' + (yy - 9) + '" width="12" height="12" rx="2" fill="' + W[j].c + '"></rect>';
+        s += '<text x="' + (lx + 19) + '" y="' + (yy + 1) + '" fill="#F3F7EC" font-size="12" font-weight="700">' + W[j].k + ' \u00b7 ' + W[j].w.toFixed(2) + '%</text>';
+        s += '<text x="' + (lx + 19) + '" y="' + (yy + 14) + '" fill="#AEBBA0" font-size="10.5">value now: ' + vals[j].toFixed(1) + '</text>';
+      }
+      chart.innerHTML = s;
+    }
+
+    function calc() {
+      var A = num(amt.value, 100);
+      var u = num(sU.value), e = num(sE.value), r = num(sR.value);
+      vU.textContent = (u > 0 ? '+' : '') + u + '%';
+      vE.textContent = (e > 0 ? '+' : '') + e + '%';
+      vR.textContent = (r > 0 ? '+' : '') + r + '%';
+      var factor = 1 + (W[0].w * u + W[1].w * e + W[2].w * r) / 10000;
+      var basket = A * factor;
+      var single = A * (1 + u / 100);
+      basketEl.textContent = basket.toFixed(1);
+      singleEl.textContent = single.toFixed(1);
+      var vals = [100 * (1 + u / 100), 100 * (1 + e / 100), 100 * (1 + r / 100), 100, 100];
+      draw(vals);
+      var bDev = Math.abs(basket - A), sDev = Math.abs(single - A);
+      if (u === 0 && e === 0 && r === 0) {
+        note.textContent = 'Tip: shock the dollar to +30% and watch the basket move far less than a pure-dollar holding would \u2014 that steadiness is the whole point of the SDR.';
+      } else {
+        note.textContent = 'The basket moved ' + bDev.toFixed(1) + ' point' + (bDev === 1 ? '' : 's') + ', while a pure-dollar holding moved ' + sDev.toFixed(1) + '. Spreading value across five currencies makes the SDR mathematically less volatile than any single one.';
+      }
+    }
+
+    [amt, sU, sE, sR].forEach(function (el) { el.addEventListener('input', calc); });
+    reset.addEventListener('click', function () { sU.value = 0; sE.value = 0; sR.value = 0; calc(); });
+    calc();
+  })();
+
+  /* ======================================================================
+     TOOL 4 — REGIME SORTER (quiz)
+     ==================================================================== */
+  (function regimeSorter() {
+    var prompt = $('rsCountry'); if (!prompt) return;
+    var score = $('rsScore'), fb = $('rsFeedback'), fbTxt = $('rsFeedTxt');
+    var nextBtn = $('rsNext'), restartBtn = $('rsRestart');
+    var optBtns = document.querySelectorAll('[data-rs]');
+
+    var labels = { hard: 'Hard peg', soft: 'Soft peg', float: 'Floating', residual: 'Residual' };
+    var cases = [
+      { q: 'Ecuador adopts the U.S. dollar as its official currency.', a: 'hard',
+        why: 'Dollarization. Ecuador gave up its own currency entirely \u2014 a hard peg, with no monetary sovereignty left.' },
+      { q: 'Hong Kong backs every unit of its currency with U.S. dollar reserves through a currency board.', a: 'hard',
+        why: 'A currency board is a hard peg: local money can only be issued against foreign reserves at a fixed rate.' },
+      { q: 'The United States lets the dollar\u2019s value be set entirely by open markets.', a: 'float',
+        why: 'Free floating. The U.S. keeps monetary independence and open capital, so the rate is market-determined.' },
+      { q: 'A country adjusts its peg in small, pre-announced steps to keep pace with inflation.', a: 'soft',
+        why: 'A crawling peg is a soft-peg sub-type: fixed, but allowed to move gradually and predictably.' },
+      { q: 'A country pegs within \u00b11% of the dollar and intervenes to defend that band.', a: 'soft',
+        why: 'A conventional pegged arrangement \u2014 the classic soft peg around a central rate.' },
+      { q: 'Switzerland lets the franc float, stepping in only on rare occasions.', a: 'float',
+        why: 'Floating with occasional intervention still counts as a floating arrangement, not a peg.' },
+      { q: 'A nation\u2019s exchange-rate policy shifts so often and unpredictably that it fits no clear category.', a: 'residual',
+        why: 'That is exactly the residual bucket \u2014 \u201cother managed arrangements\u201d with frequent policy shifts.' },
+      { q: 'El Salvador uses the U.S. dollar as legal tender, abandoning its own colon.', a: 'hard',
+        why: 'Another case of dollarization \u2014 a hard peg with the dollar as the sole legal tender.' }
+    ];
+
+    var i = 0, correct = 0, answered = false;
+
+    function show() {
+      var c = cases[i];
+      prompt.textContent = c.q;
+      score.textContent = 'Case ' + (i + 1) + ' of ' + cases.length + ' \u00b7 Score ' + correct + ' / ' + i;
+      fb.style.display = 'none'; fb.className = 'verdict';
+      answered = false;
+      Array.prototype.forEach.call(optBtns, function (b) { b.disabled = false; b.style.opacity = '1'; });
+      nextBtn.style.display = 'none';
+      restartBtn.style.display = 'none';
+    }
+
+    function answer(choice) {
+      if (answered) return;
+      answered = true;
+      var c = cases[i];
+      var ok = (choice === c.a);
+      if (ok) correct++;
+      fb.style.display = 'flex';
+      fb.className = 'verdict ' + (ok ? 'pass' : 'fail');
+      fbTxt.innerHTML = (ok ? '<b>Correct.</b> ' : '<b>Not quite \u2014 the answer is ' + labels[c.a] + '.</b> ') + c.why;
+      score.textContent = 'Case ' + (i + 1) + ' of ' + cases.length + ' \u00b7 Score ' + correct + ' / ' + (i + 1);
+      Array.prototype.forEach.call(optBtns, function (b) { b.disabled = true; b.style.opacity = '.55'; });
+      if (i < cases.length - 1) { nextBtn.style.display = ''; nextBtn.textContent = 'Next case \u25b6'; }
+      else {
+        nextBtn.style.display = 'none';
+        restartBtn.style.display = '';
+        fbTxt.innerHTML += ' \u2014 Final score: <b>' + correct + ' / ' + cases.length + '</b>.';
+      }
+      restartBtn.style.display = (i === cases.length - 1) ? '' : 'none';
+    }
+
+    Array.prototype.forEach.call(optBtns, function (b) {
+      b.addEventListener('click', function () { answer(b.getAttribute('data-rs')); });
+    });
+    nextBtn.addEventListener('click', function () { if (i < cases.length - 1) { i++; show(); } });
+    restartBtn.addEventListener('click', function () { i = 0; correct = 0; show(); });
+
+    show();
+  })();
+
+  /* ======================================================================
+     TOOL 5 — IMPOSSIBLE TRINITY EXPLORER
+     ==================================================================== */
+  (function trinity() {
+    var svg = $('triSvg'); if (!svg) return;
+    var whoEl = $('triWho'), whyEl = $('triWhy');
+    var opts = document.querySelectorAll('[data-tri]');
+
+    var META = {
+      stability: { label: 'Stability', v: { x: 180, y: 48 } },
+      independence: { label: 'Independence', v: { x: 50, y: 280 } },
+      integration: { label: 'Integration', v: { x: 310, y: 280 } }
+    };
+    var OUT = {
+      independence: { who: 'European Union member states', tag: 'EU', why: 'Keeping a shared fixed rate and free capital, EU members surrendered independent monetary policy \u2014 handing it to the European Central Bank.' },
+      stability: { who: 'United States & Japan', tag: 'US / Japan', why: 'Keeping monetary independence and open capital markets, the U.S. and Japan let their currencies float against the world.' },
+      integration: { who: 'China', tag: 'China', why: 'Keeping a managed exchange rate and its own monetary policy, China must restrict the free flow of capital in and out of the country.' }
+    };
+
+    // kept holds the two kept keys, in order of selection (oldest first)
+    var kept = ['stability', 'integration'];
+
+    function gaveKey() {
+      var all = ['stability', 'independence', 'integration'];
+      for (var k = 0; k < all.length; k++) { if (kept.indexOf(all[k]) === -1) return all[k]; }
+      return 'independence';
+    }
+
+    function draw() {
+      var gave = gaveKey();
+      var c = { x: 180, y: 200 };
+      var S = META.stability.v, I = META.independence.v, F = META.integration.v;
+      var s = '';
+      // triangle base
+      s += '<polygon points="' + S.x + ',' + S.y + ' ' + I.x + ',' + I.y + ' ' + F.x + ',' + F.y + '" fill="rgba(116,183,46,.06)" stroke="rgba(255,255,255,.18)" stroke-width="1.5"></polygon>';
+      // arrows from centre to kept vertices
+      ['stability', 'independence', 'integration'].forEach(function (key) {
+        var v = META[key].v;
+        var isKept = kept.indexOf(key) !== -1;
+        var col = isKept ? '#9BDB45' : '#E8765A';
+        if (isKept) {
+          s += '<line x1="' + c.x + '" y1="' + c.y + '" x2="' + v.x + '" y2="' + v.y + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round"></line>';
+        }
+      });
+      // vertex nodes
+      ['stability', 'independence', 'integration'].forEach(function (key) {
+        var v = META[key].v;
+        var isKept = kept.indexOf(key) !== -1;
+        var col = isKept ? '#9BDB45' : '#E8765A';
+        var lblY = (key === 'stability') ? v.y - 16 : v.y + 26;
+        s += '<circle cx="' + v.x + '" cy="' + v.y + '" r="13" fill="' + (isKept ? col : '#1a1208') + '" stroke="' + col + '" stroke-width="2.5"' + (isKept ? '' : ' stroke-dasharray="3 3"') + '></circle>';
+        s += '<text x="' + v.x + '" y="' + lblY + '" text-anchor="middle" fill="' + (isKept ? '#F3F7EC' : '#E8765A') + '" font-size="12.5" font-weight="700">' + META[key].label + '</text>';
+        if (!isKept) {
+          s += '<text x="' + v.x + '" y="' + (lblY + 14) + '" text-anchor="middle" fill="#E8765A" font-size="9.5">given up</text>';
+        }
+      });
+      // centre badge
+      s += '<circle cx="' + c.x + '" cy="' + c.y + '" r="5" fill="#9BDB45"></circle>';
+      s += '<text x="' + c.x + '" y="' + (c.y + 30) + '" text-anchor="middle" fill="#B6EE63" font-size="13" font-weight="700">' + OUT[gave].tag + '</text>';
+      svg.innerHTML = s;
+
+      // side option boxes
+      Array.prototype.forEach.call(opts, function (box) {
+        var key = box.getAttribute('data-tri');
+        var isKept = kept.indexOf(key) !== -1;
+        box.classList.toggle('sel', isKept);
+        box.classList.toggle('gave', !isKept);
+        var badge = box.querySelector('.badge');
+        if (badge) badge.textContent = isKept ? 'KEPT' : 'GIVEN UP';
+      });
+
+      whoEl.textContent = OUT[gave].who;
+      whyEl.textContent = OUT[gave].why;
+    }
+
+    function pick(key) {
+      if (kept.indexOf(key) !== -1) return; // already kept; need exactly two
+      // the clicked (previously given-up) key becomes kept, pushing out the oldest kept
+      kept = [kept[1], key];
+      draw();
+    }
+
+    Array.prototype.forEach.call(opts, function (box) {
+      box.addEventListener('click', function () { pick(box.getAttribute('data-tri')); });
+    });
+    draw();
+  })();
+
+  /* ======================================================================
+     TOOL 6 — EURO CONVERGENCE CHECKER
+     ==================================================================== */
+  (function convergence() {
+    var inf = $('ccInf'); if (!inf) return;
+    var intr = $('ccInt'), def = $('ccDef'), debt = $('ccDebt');
+    var infV = $('ccInfV'), intV = $('ccIntV'), defV = $('ccDefV'), debtV = $('ccDebtV');
+    var v1 = $('ccV1'), v2 = $('ccV2'), v3 = $('ccV3'), v4 = $('ccV4');
+    var verdict = $('ccVerdict'), verdictSub = $('ccVerdictSub');
+
+    var REF_INF = 1.0, REF_INT = 3.0;
+    var CAP_INF = REF_INF + 1.5, CAP_INT = REF_INT + 2.0, CAP_DEF = 3.0, CAP_DEBT = 60;
+
+    function setV(box, pass, text) {
+      box.className = 'verdict ' + (pass ? 'pass' : 'fail');
+      box.querySelector('span:last-child').textContent = text;
+    }
+
+    function calc() {
+      var i = num(inf.value), r = num(intr.value), d = num(def.value), b = num(debt.value);
+      infV.textContent = i.toFixed(1) + '%'; intV.textContent = r.toFixed(1) + '%';
+      defV.textContent = d.toFixed(1) + '%'; debtV.textContent = Math.round(b) + '%';
+
+      var p1 = i <= CAP_INF + 1e-9, p2 = r <= CAP_INT + 1e-9, p3 = d <= CAP_DEF + 1e-9, p4 = b <= CAP_DEBT + 1e-9;
+      setV(v1, p1, 'Inflation ' + i.toFixed(1) + '% \u2014 limit ' + CAP_INF.toFixed(1) + '% (1.5 above the 3 lowest). ' + (p1 ? 'Pass.' : 'Too high.'));
+      setV(v2, p2, 'Interest ' + r.toFixed(1) + '% \u2014 limit ' + CAP_INT.toFixed(1) + '% (2.0 above the 3 lowest). ' + (p2 ? 'Pass.' : 'Too high.'));
+      setV(v3, p3, 'Deficit ' + d.toFixed(1) + '% of GDP \u2014 limit ' + CAP_DEF.toFixed(1) + '%. ' + (p3 ? 'Pass.' : 'Too high.'));
+      setV(v4, p4, 'Debt ' + Math.round(b) + '% of GDP \u2014 limit ' + CAP_DEBT + '%. ' + (p4 ? 'Pass.' : 'Too high.'));
+
+      var passes = [p1, p2, p3, p4].filter(Boolean).length;
+      if (passes === 4) {
+        verdict.textContent = 'Qualifies for the euro';
+        verdictSub.textContent = 'All four Maastricht convergence criteria are satisfied.';
+        verdict.style.color = 'var(--pear-bright)';
+      } else {
+        verdict.textContent = 'Does not yet qualify';
+        verdictSub.textContent = passes + ' of 4 criteria met \u2014 ' + (4 - passes) + ' still failing.';
+        verdict.style.color = 'var(--coral)';
+      }
+    }
+
+    [inf, intr, def, debt].forEach(function (el) { el.addEventListener('input', calc); });
+    calc();
+  })();
+
+  /* ======================================================================
+     TOOL 7 — CURRENCY BOARD SIMULATOR
+     ==================================================================== */
+  (function currencyBoard() {
+    var res = $('cbRes'); if (!res) return;
+    var resV = $('cbResV'), pesoEl = $('cbPeso'), backEl = $('cbBacking');
+    var shockBtn = $('cbShock'), resetBtn = $('cbReset');
+    var status = $('cbStatus'), statusTxt = $('cbStatusTxt'), svg = $('cbSvg');
+    var MAX = 3000;
+    var state = { pesos: 1000, reserves: 1000, shocked: false };
+
+    function commaM(x) { return Math.round(x).toLocaleString('en-US') + 'M'; }
+
+    function draw() {
+      var baseY = 172, top = 26, h = baseY - top;
+      var rH = (state.reserves / MAX) * h;
+      var pH = (state.pesos / MAX) * h;
+      var backedH = Math.min(rH, pH);
+      var s = '';
+      // baseline
+      s += '<line x1="40" y1="' + baseY + '" x2="320" y2="' + baseY + '" stroke="rgba(255,255,255,.18)" stroke-width="1.5"></line>';
+      // reserves bar
+      s += '<rect x="78" y="' + (baseY - rH) + '" width="72" height="' + rH + '" rx="4" fill="#74B72E"></rect>';
+      s += '<text x="114" y="' + (baseY + 16) + '" text-anchor="middle" fill="#AEBBA0" font-size="11">$ reserves</text>';
+      s += '<text x="114" y="' + (baseY - rH - 7) + '" text-anchor="middle" fill="#9BDB45" font-size="11.5" font-weight="700">$' + Math.round(state.reserves) + 'M</text>';
+      // pesos bar: backed (pear) + unbacked (coral)
+      s += '<rect x="210" y="' + (baseY - backedH) + '" width="72" height="' + backedH + '" rx="4" fill="#4E7D1C"></rect>';
+      if (pH > backedH + 0.5) {
+        s += '<rect x="210" y="' + (baseY - pH) + '" width="72" height="' + (pH - backedH) + '" rx="4" fill="#E8765A"></rect>';
+      }
+      s += '<text x="246" y="' + (baseY + 16) + '" text-anchor="middle" fill="#AEBBA0" font-size="11">pesos in use</text>';
+      s += '<text x="246" y="' + (baseY - pH - 7) + '" text-anchor="middle" fill="#F3F7EC" font-size="11.5" font-weight="700">' + Math.round(state.pesos) + 'M</text>';
+      svg.innerHTML = s;
+    }
+
+    function render() {
+      resV.textContent = '$' + Math.round(state.reserves).toLocaleString('en-US') + 'M';
+      pesoEl.textContent = commaM(state.pesos);
+      var backing = state.pesos > 0 ? clamp(state.reserves / state.pesos, 0, 1) * 100 : 100;
+      backEl.textContent = Math.round(backing) + '%';
+      if (backing >= 99.5) {
+        status.className = 'verdict pass';
+        statusTxt.textContent = 'Healthy: every peso in circulation is backed one-for-one by a dollar in reserve.';
+      } else {
+        status.className = 'verdict fail';
+        statusTxt.textContent = 'Peg broken: only ' + Math.round(backing) + '% of pesos are backed. Just like Argentina in January 2002, the board cannot honour 1:1 \u2014 devaluation and a float follow.';
+      }
+      draw();
+    }
+
+    res.addEventListener('input', function () {
+      state.pesos = num(res.value, 1000);
+      if (!state.shocked) state.reserves = state.pesos;
+      else state.reserves = state.pesos * 0.58;
+      render();
+    });
+    shockBtn.addEventListener('click', function () {
+      state.shocked = true;
+      state.reserves = state.pesos * 0.58; // capital flight drains ~42% of reserves
+      render();
+    });
+    resetBtn.addEventListener('click', function () {
+      state.shocked = false;
+      state.reserves = state.pesos;
+      render();
+    });
+    render();
+  })();
+
+  /* ======================================================================
+     TOOL 8 — CROSS-RATE / FX CONVERTER
+     ==================================================================== */
+  (function fxConverter() {
+    var amt = $('fxAmt'); if (!amt) return;
+    var from = $('fxFrom'), to = $('fxTo'), swap = $('fxSwap');
+    var result = $('fxResult'), resultSub = $('fxResultSub');
+    var cross = $('fxCross'), crossR = $('fxCrossR'), note = $('fxNote');
+
+    // value of ONE unit of each currency, expressed in USD
+    var RATES = [
+      { code: 'USD', name: 'U.S. dollar', sym: '$', usd: 1.0 },
+      { code: 'EUR', name: 'Euro', sym: '\u20ac', usd: 1.2127 },
+      { code: 'GBP', name: 'British pound', sym: '\u00a3', usd: 1.4122 },
+      { code: 'JPY', name: 'Japanese yen', sym: '\u00a5', usd: 0.0091 },
+      { code: 'CNY', name: 'Chinese yuan', sym: '\u00a5', usd: 0.1233 },
+      { code: 'CAD', name: 'Canadian dollar', sym: 'C$', usd: 0.7600 },
+      { code: 'CHF', name: 'Swiss franc', sym: 'Fr', usd: 1.0200 },
+      { code: 'HKD', name: 'Hong Kong dollar', sym: 'HK$', usd: 0.1282 },
+      { code: 'MXN', name: 'Mexican peso', sym: 'Mex$', usd: 0.0805 }
+    ];
+    var byCode = {};
+    RATES.forEach(function (r) { byCode[r.code] = r; });
+
+    var opt = '';
+    RATES.forEach(function (r) { opt += '<option value="' + r.code + '">' + r.code + ' \u2014 ' + r.name + '</option>'; });
+    from.innerHTML = opt; to.innerHTML = opt;
+    from.value = 'GBP'; to.value = 'USD';
+
+    function fmt(x) {
+      if (x >= 1000) return x.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      if (x >= 1) return x.toFixed(4);
+      return x.toFixed(6);
+    }
+    function calc() {
+      var A = num(amt.value);
+      var f = byCode[from.value], t = byCode[to.value];
+      if (!f || !t) return;
+      var rate = f.usd / t.usd; // units of T per 1 F
+      var out = A * rate;
+      result.textContent = t.sym + fmt(out);
+      resultSub.textContent = f.sym + fmt(A) + ' ' + f.code + '  =  ' + t.sym + fmt(out) + ' ' + t.code;
+      cross.textContent = '1 ' + f.code + ' = ' + fmt(rate) + ' ' + t.code;
+      crossR.textContent = '1 ' + t.code + ' = ' + fmt(1 / rate) + ' ' + f.code;
+      if (f.code === t.code) {
+        note.textContent = 'Same currency on both sides \u2014 the rate is 1.00. Pick two different currencies to see a real cross-rate.';
+      } else {
+        note.textContent = 'Each currency is priced against the U.S. dollar (1 ' + f.code + ' = $' + f.usd + ', 1 ' + t.code + ' = $' + t.usd + '). The cross-rate is simply one dollar price divided by the other: ' + f.usd + ' \u00f7 ' + t.usd + ' = ' + fmt(rate) + '.';
+      }
+    }
+    amt.addEventListener('input', calc);
+    from.addEventListener('change', calc);
+    to.addEventListener('change', calc);
+    swap.addEventListener('click', function () {
+      var tmp = from.value; from.value = to.value; to.value = tmp; calc();
+    });
+    calc();
+  })();
+
+  /* ======================================================================
+     TOOL 9 — DIGITAL MONEY SHOWDOWN
+     ==================================================================== */
+  (function digitalMoney() {
+    var grid = $('dmGrid'); if (!grid) return;
+    var verdict = $('dmVerdict'), verdictTxt = $('dmVerdictTxt');
+    var chips = document.querySelectorAll('[data-dm]');
+
+    var COLS = ['Cash', 'Crypto', 'Mobile Wallet', 'Digital Yuan'];
+    var COLSUB = ['paper & coins', 'Bitcoin, Ether\u2026', 'AliPay, WeChat Pay', 'e-CNY'];
+    var ATTRS = [
+      { k: 'fees', label: 'No fees' },
+      { k: 'offline', label: 'Works offline' },
+      { k: 'privacy', label: 'Strong privacy' },
+      { k: 'backing', label: 'Government backing' },
+      { k: 'crossborder', label: 'Easy across borders' }
+    ];
+    // 2 = yes, 1 = partial, 0 = no   [Cash, Crypto, Wallet, Yuan]
+    var DATA = {
+      fees:        [2, 0, 0, 2],
+      offline:     [2, 0, 0, 2],
+      privacy:     [2, 1, 0, 1],
+      backing:     [2, 0, 0, 2],
+      crossborder: [0, 2, 1, 0]
+    };
+
+    function selected() {
+      var out = [];
+      Array.prototype.forEach.call(chips, function (c) { if (c.classList.contains('on')) out.push(c.getAttribute('data-dm')); });
+      return out;
+    }
+
+    function render() {
+      var sel = selected();
+      // scores per column over selected attributes
+      var scores = [0, 0, 0, 0];
+      sel.forEach(function (k) { for (var c = 0; c < 4; c++) scores[c] += DATA[k][c] / 2; });
+      var best = -1; for (var c = 0; c < 4; c++) if (scores[c] > best) best = scores[c];
+      var winners = [];
+      for (var c2 = 0; c2 < 4; c2++) if (sel.length && Math.abs(scores[c2] - best) < 1e-9) winners.push(c2);
+
+      var s = '';
+      s += '<div class="cell row-h"></div>';
+      for (var h = 0; h < 4; h++) {
+        var isWin = winners.indexOf(h) !== -1;
+        s += '<div class="cell head' + (isWin ? ' best' : '') + '"><span>' + COLS[h] + '</span><span style="font-weight:400;font-family:var(--font-mono);font-size:10.5px;color:var(--soft)">' + COLSUB[h] + '</span></div>';
+      }
+      ATTRS.forEach(function (attr) {
+        var on = sel.indexOf(attr.k) !== -1;
+        s += '<div class="cell row-h" style="' + (on ? 'color:var(--pear-bright)' : '') + '">' + attr.label + (on ? ' \u2605' : '') + '</div>';
+        for (var c = 0; c < 4; c++) {
+          var val = DATA[attr.k][c];
+          var mark = val === 2 ? '<span class="yes">\u2713</span>' : (val === 1 ? '<span class="mid">~</span>' : '<span class="no">\u2717</span>');
+          var isWin = winners.indexOf(c) !== -1;
+          s += '<div class="cell' + (isWin ? ' best' : '') + '">' + mark + '</div>';
+        }
+      });
+      grid.innerHTML = s;
+
+      if (!sel.length) {
+        verdict.textContent = 'Pick what matters to you';
+        verdictTxt.textContent = 'Select one or more priorities above and the grid will highlight which kind of money fits best.';
+        verdict.style.color = 'var(--muted)';
+        return;
+      }
+      var names = winners.map(function (w) { return COLS[w]; });
+      var label = names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+      verdict.textContent = 'Best fit: ' + label;
+      verdict.style.color = 'var(--pear-bright)';
+      if (winners.length > 1 && winners.indexOf(3) !== -1) {
+        verdictTxt.textContent = 'For these priorities the digital yuan ties at the top \u2014 the chapter\u2019s point exactly: it blends the strengths of cash, crypto, and mobile wallets (no fees, works offline, government backing) while the trade-off is privacy and cross-border reach.';
+      } else if (winners.indexOf(3) !== -1) {
+        verdictTxt.textContent = 'The digital yuan wins here \u2014 it was designed to combine no fees, offline use, and central-bank backing, the very strengths of cash and mobile wallets at once.';
+      } else {
+        verdictTxt.textContent = 'Try adding "no fees", "works offline", and "government backing" together \u2014 that is the exact combination the digital yuan was built to win.';
+      }
+    }
+
+    Array.prototype.forEach.call(chips, function (c) {
+      c.addEventListener('click', function () { c.classList.toggle('on'); render(); });
+    });
+    render();
+  })();
+
+  /* ======================================================================
+     TOOL 10 — GLOSSARY EXPLORER
+     ==================================================================== */
+  (function glossary() {
+    var search = $('glSearch'); if (!search) return;
+    var filter = $('glFilter'), count = $('glCount'), list = $('glList');
+
+    var TERMS = [
+      ['Gold standard', '2.1 History', 'A monetary system in which each currency is defined as a fixed weight of gold and is freely convertible into it.'],
+      ['Par value', '2.1 History', 'The official rate at which a currency could be converted into a set weight of gold (or into another currency).'],
+      ['Fiat money', '2.1 History', 'Money that has value only because a government declares it legal tender \u2014 not because it is backed by gold or silver.'],
+      ['Convertibility', '2.1 History', 'The ability to freely exchange a currency for gold, or for another currency, on demand.'],
+      ['Rules of the game', '2.1 History', 'The informal gold-standard understanding that each government would buy and sell its currency for gold at a fixed price.'],
+      ['Gold Bloc', '2.1 History', 'A group of seven European nations, led by France, that clung to the gold standard until it collapsed in 1936.'],
+      ['Bretton Woods Agreement', '2.1 History', 'The 1944 accord that built a dollar-based monetary system and created the IMF and the World Bank.'],
+      ['International Monetary Fund (IMF)', '2.1 History', 'An institution created in 1944 to promote exchange-rate stability and lend to countries with balance-of-payments problems.'],
+      ['World Bank (IBRD)', '2.1 History', 'The institution created at Bretton Woods to fund postwar reconstruction and, later, economic development.'],
+      ['Gold-exchange standard', '2.1 History', 'The Bretton Woods rule under which only the dollar was convertible to gold, and other currencies pegged to the dollar.'],
+      ['Special Drawing Right (SDR)', '2.1 History', 'An IMF reserve asset whose value is a weighted basket of five major currencies.'],
+      ['Reserve (anchor) currency', '2.1 History', 'A currency that central banks hold in their reserves and use to intervene in markets.'],
+      ['Devaluation', '2.2 Fixed vs Flexible', 'A government\u2019s deliberate reduction in the official value of a currency it controls.'],
+      ['Revaluation', '2.2 Fixed vs Flexible', 'A government\u2019s deliberate increase in the official value of a currency it controls.'],
+      ['Depreciation', '2.2 Fixed vs Flexible', 'A market-driven fall in a currency\u2019s value, not ordered directly by the government.'],
+      ['Appreciation', '2.2 Fixed vs Flexible', 'A market-driven rise in a currency\u2019s value.'],
+      ['Impossible trinity', '2.3 Impossible Trinity', 'The rule that a nation can have only two of three goals at once: exchange-rate stability, free capital movement, and monetary independence.'],
+      ['Monetary independence', '2.3 Impossible Trinity', 'A country\u2019s freedom to set its own interest-rate and money-supply policy.'],
+      ['Capital mobility', '2.3 Impossible Trinity', 'The freedom of money to move into and out of a country in search of returns.'],
+      ['Maastricht Treaty', '2.4 The Euro', 'The 1992 treaty that set the timetable and criteria for Europe\u2019s single currency, the euro.'],
+      ['Convergence criteria', '2.4 The Euro', 'The Maastricht limits on inflation, interest rates, deficits, and debt a country had to meet to adopt the euro.'],
+      ['European Central Bank (ECB)', '2.4 The Euro', 'The single central bank that runs monetary policy for the eurozone, modeled on the German Bundesbank.'],
+      ['Eurozone', '2.4 The Euro', 'The group of EU countries that use the euro as their official currency.'],
+      ['European Monetary System (EMS)', '2.4 The Euro', 'The 1979\u20131999 system of fixed but adjustable exchange rates that paved the way for the euro.'],
+      ['European Currency Unit (ECU)', '2.4 The Euro', 'A composite basket currency used across Europe before the euro replaced it.'],
+      ['Renminbi / yuan', '2.5 Chinese RMB', 'China\u2019s currency: renminbi names the money itself, while yuan (CNY) is the unit of account.'],
+      ['Managed float', '2.5 Chinese RMB', 'A regime in which a currency mostly trades freely but the central bank steers it through intervention.'],
+      ['Dim Sum bond', '2.5 Chinese RMB', 'A yuan-denominated bond issued in Hong Kong.'],
+      ['Panda bond', '2.5 Chinese RMB', 'A yuan-denominated bond issued inside mainland China by a foreign borrower.'],
+      ['Capital flight', '2.5 Chinese RMB', 'A rapid outflow of money from a country, often seeking safety or higher returns abroad.'],
+      ['Triffin Dilemma', '2.5 Chinese RMB', 'The conflict a reserve-currency country faces between its domestic goals and the world\u2019s demand for its currency.'],
+      ['Currency board', '2.6 Emerging Markets', 'An arrangement that backs every unit of local currency with foreign-currency reserves at a fixed rate.'],
+      ['Dollarization', '2.6 Emerging Markets', 'A country\u2019s adoption of the U.S. dollar as its own official currency.'],
+      ['Seigniorage', '2.6 Emerging Markets', 'The profit a government earns from issuing its own money.'],
+      ['Lender of last resort', '2.6 Emerging Markets', 'A central bank\u2019s role of supplying emergency liquidity to financial institutions on the brink of failure.'],
+      ['Hard currency', '2.6 Emerging Markets', 'A freely convertible currency not expected to lose value in the foreseeable future.'],
+      ['Cryptocurrency', 'Mini-Case', 'A digital currency secured by cryptography and often blockchain, issued by no government.'],
+      ['Central bank digital currency (CBDC)', 'Mini-Case', 'Government-backed digital money issued by a central bank \u2014 such as China\u2019s digital yuan.'],
+      ['SWIFT', 'Mini-Case', 'The global messaging network banks use to send standardized, reliable cross-border payment instructions.'],
+      ['Dollar weaponization', 'Mini-Case', 'The U.S. use of the dollar\u2019s central role to restrict other countries\u2019 access to the financial system.']
+    ];
+
+    var secs = [];
+    TERMS.forEach(function (t) { if (secs.indexOf(t[1]) === -1) secs.push(t[1]); });
+    var fopt = '<option value="">All sections</option>';
+    secs.forEach(function (sc) { fopt += '<option value="' + sc + '">' + sc + '</option>'; });
+    filter.innerHTML = fopt;
+
+    function esc(str) { return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+    function render() {
+      var q = search.value.trim().toLowerCase();
+      var sec = filter.value;
+      var shown = 0, s = '';
+      TERMS.forEach(function (t) {
+        var hay = (t[0] + ' ' + t[2]).toLowerCase();
+        if (sec && t[1] !== sec) return;
+        if (q && hay.indexOf(q) === -1) return;
+        shown++;
+        s += '<div class="gterm"><div class="t">' + esc(t[0]) + '</div><div class="sec">' + esc(t[1]) + '</div><div class="d">' + esc(t[2]) + '</div></div>';
+      });
+      list.innerHTML = s || '<div class="gterm"><div class="d">No terms match your search. Try a different word.</div></div>';
+      count.textContent = 'showing ' + shown + ' of ' + TERMS.length + ' terms';
+    }
+
+    search.addEventListener('input', render);
+    filter.addEventListener('change', render);
+    render();
+  })();
+
+  /* ---- launch on the first slide ---- */
+  go(0);
+})();
+</script>
+</body>
+</html>
